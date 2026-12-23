@@ -7,6 +7,7 @@
 //   E-ID        duplicate element ids
 //   E-REF       dangling url(#…) / href="#…" / marker references (attrs and CSS)
 //   E-ROOT      missing/invalid root viewBox; width/height mismatch is W-ROOT
+//   E-XML       malformed XML — a browser shows a broken image instead of the SVG
 //   E-BOUNDS    shape obviously outside the root viewBox
 //   E-MARKER    referenced <marker> without explicit markerUnits="userSpaceOnUse"
 //   E-HEADSIZE  effective arrowhead footprint far beyond the connector contract
@@ -284,6 +285,124 @@ export function estimateWidth(text, fontSize, bold, letterSpacing) {
 }
 
 // ---------------------------------------------------------------------------
+// XML well-formedness. The tokenizer above is deliberately tolerant, but an <img>
+// is not: one bare "&" makes the browser draw a broken-image icon, and the render
+// still yields a PNG with the exact expected dimensions. Duplicate attributes are
+// reported by E-DUPATTR.
+// ---------------------------------------------------------------------------
+
+const XML_NAME = "[\\p{L}_:][\\p{L}\\p{N}\\p{M}_:.\\-\\u00B7]*";
+const XML_OPEN_RE = new RegExp(`<(${XML_NAME})((?:\\s+${XML_NAME}\\s*=\\s*(?:"[^"<]*"|'[^'<]*'))*)\\s*(/?)>`, "uy");
+const XML_CLOSE_RE = new RegExp(`</(${XML_NAME})\\s*>`, "uy");
+const XML_ATTR_RE = new RegExp(`(${XML_NAME})\\s*=\\s*(?:"([^"]*)"|'([^']*)')`, "gu");
+const XML_DOCTYPE_RE = /<!DOCTYPE\s[^[>]*(?:\[([\s\S]*?)\]\s*)?>/y;
+const SVG_NS = "http://www.w3.org/2000/svg";
+
+function isXmlChar(code) {
+  return code === 0x9 || code === 0xa || code === 0xd || (code >= 0x20 && code <= 0xd7ff) ||
+    (code >= 0xe000 && code <= 0xfffd) || (code >= 0x10000 && code <= 0x10ffff);
+}
+
+export function xmlProblems(source) {
+  const problems = [];
+  const report = (index, message, fix) => problems.push({ line: lineOf(source, index), message, fix });
+  const entities = new Set(["amp", "lt", "gt", "quot", "apos"]);
+  const ESCAPE = "write &amp; for a literal & and &lt; for a literal <";
+
+  // Character data and attribute values: every "&" must start a known reference.
+  const checkRefs = (text, base) => {
+    for (const m of text.matchAll(/&(?:#(\d+);|#x([0-9a-fA-F]+);|([\p{L}_:][\p{L}\p{N}_:.\-]*);)?/gu)) {
+      const [ref, dec, hex, name] = m;
+      if (name !== undefined ? entities.has(name) : ref !== "&" && isXmlChar(parseInt(dec ?? hex, dec ? 10 : 16))) continue;
+      report(base + m.index, ref === "&" ? 'bare "&" in text or an attribute value' : `"${ref}" is not a valid XML reference`,
+        ref === "&" ? ESCAPE : "XML knows only &amp; &lt; &gt; &quot; &apos; and numeric references — use the character itself");
+    }
+  };
+
+  const ctrl = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFE\uFFFF]/.exec(source);
+  if (ctrl) report(ctrl.index, `control character U+${ctrl[0].charCodeAt(0).toString(16).toUpperCase().padStart(4, "0")} is not allowed in XML`, "remove the character");
+
+  const stack = [];
+  let rootSeen = false;
+  let i = source.charCodeAt(0) === 0xfeff ? 1 : 0;
+  const start = i;
+  const at = (re) => { re.lastIndex = i; return re.exec(source); };
+  // Structural errors end the scan: everything after them would be a guess.
+  while (i < source.length) {
+    if (source[i] !== "<") {
+      const next = source.indexOf("<", i);
+      const end = next === -1 ? source.length : next;
+      const text = source.slice(i, end);
+      if (stack.length === 0) {
+        if (text.trim() !== "") { report(i + text.search(/\S/), "text outside the root element", "keep only comments and whitespace before and after <svg>"); return problems; }
+      } else {
+        checkRefs(text, i);
+        const cdEnd = text.indexOf("]]>");
+        if (cdEnd !== -1) report(i + cdEnd, '"]]>" is not allowed in text', "write ]]&gt;");
+      }
+      i = end;
+    } else if (source.startsWith("<!--", i)) {
+      const end = source.indexOf("--", i + 4);
+      if (end === -1) { report(i, "comment is never closed", "close it with -->"); return problems; }
+      if (source[end + 2] !== ">") { report(end, '"--" inside a comment', "use a single hyphen or an em dash in the comment"); return problems; }
+      i = end + 3;
+    } else if (source.startsWith("<![CDATA[", i) && stack.length > 0) {
+      const end = source.indexOf("]]>", i);
+      if (end === -1) { report(i, "CDATA section is never closed", "close it with ]]>"); return problems; }
+      i = end + 3;
+    } else if (source.startsWith("<?", i)) {
+      const end = source.indexOf("?>", i);
+      if (end === -1) { report(i, "processing instruction is never closed", "close it with ?>"); return problems; }
+      if (/^<\?xml\s/i.test(source.slice(i, i + 6)) && i !== start) { report(i, "the <?xml …?> declaration is not at the very start of the file", "remove everything before it, including blank lines"); return problems; }
+      i = end + 2;
+    } else if (source.startsWith("<!DOCTYPE", i) && !rootSeen) {
+      const m = at(XML_DOCTYPE_RE);
+      if (!m) { report(i, "malformed DOCTYPE", "remove it — SVG does not need a DOCTYPE"); return problems; }
+      for (const e of (m[1] ?? "").matchAll(/<!ENTITY\s+([^\s%]+)\s/g)) entities.add(e[1]);
+      i += m[0].length;
+    } else if (source[i + 1] === "/") {
+      const m = at(XML_CLOSE_RE);
+      const open = stack.at(-1);
+      if (!m || !open || m[1] !== open.tag) {
+        report(i, `closing tag ${m ? `</${m[1]}>` : "is malformed"}${open ? ` does not match <${open.tag}> opened at line ${lineOf(source, open.index)}` : " has no opening tag"}`, "close elements in the reverse order they were opened (names are case-sensitive)");
+        return problems;
+      }
+      stack.pop();
+      i += m[0].length;
+    } else {
+      const m = at(XML_OPEN_RE);
+      if (!m) {
+        const name = /^<([A-Za-z][\w:.-]*)/.exec(source.slice(i, i + 80));
+        report(i, name ? `malformed <${name[1]}> tag` : 'bare "<" in text', name ? 'write every attribute as name="value", separated by spaces, with no raw < in a value' : ESCAPE);
+        return problems;
+      }
+      const [, tag, attrs, selfClose] = m;
+      if (stack.length === 0 && rootSeen) { report(i, `second root element <${tag}>`, "keep a single root <svg>"); return problems; }
+      const attrBase = i + 1 + tag.length;
+      const names = [tag];
+      const ns = new Map(stack.at(-1)?.ns ?? [["xml", ""]]);
+      for (const a of attrs.matchAll(XML_ATTR_RE)) {
+        const value = a[2] ?? a[3];
+        checkRefs(value, attrBase + a.index + a[0].length - 1 - value.length);
+        if (a[1] === "xmlns") ns.set("", value);
+        else if (a[1].startsWith("xmlns:")) ns.set(a[1].slice(6), value);
+        else names.push(a[1]);
+      }
+      for (const n of names) {
+        const prefix = n.includes(":") ? n.slice(0, n.indexOf(":")) : null;
+        if (prefix !== null && !ns.has(prefix)) report(i, `"${n}" uses the undeclared namespace prefix "${prefix}"`, prefix === "xlink" ? "use plain href, or declare xmlns:xlink on the root" : `declare xmlns:${prefix} on the root <svg>`);
+      }
+      if (!rootSeen && tag === "svg" && ns.get("") !== SVG_NS) report(i, `root <svg> has no xmlns="${SVG_NS}"`, "add the namespace — without it the file is not an SVG image");
+      rootSeen = true;
+      if (!selfClose) stack.push({ tag, index: i, ns });
+      i += m[0].length;
+    }
+  }
+  if (stack.length > 0) report(stack.at(-1).index, `<${stack.at(-1).tag}> is never closed`, `add </${stack.at(-1).tag}>`);
+  return problems;
+}
+
+// ---------------------------------------------------------------------------
 // Lint implementation.
 // ---------------------------------------------------------------------------
 
@@ -292,9 +411,8 @@ export function lintSvg(source, filename = "input.svg") {
   const warnings = [];
   const add = (list, line, rule, message, fix) => list.push({ file: filename, line, rule, message, fix });
 
-  // Duplicate attributes make the file invalid XML. Browsers tolerate it (last/first
-  // value wins inconsistently), so a malformed file can render "fine" while breaking
-  // strict consumers (PPT import, XML tooling) — fail closed here.
+  // Duplicate attributes make the file invalid XML. Inline HTML tolerates it, but an SVG
+  // loaded as an image or by a strict consumer (PPT import, XML tooling) fails — fail closed.
   {
     const tagRe = /<[A-Za-z][^>]*>/g;
     let tm;
@@ -303,11 +421,13 @@ export function lintSvg(source, filename = "input.svg") {
       const seen = new Set();
       for (const am of tm[0].matchAll(/\s([A-Za-z_:][A-Za-z0-9_:.-]*)\s*=\s*(["'])[^"']*\2/g)) {
         const name = am[1];
-        if (seen.has(name)) add(errors, tagLine, "E-DUPATTR", `duplicate attribute "${name}" on <${tm[0].match(/<([A-Za-z][A-Za-z0-9-]*)/)[1]}> — invalid XML that browsers silently tolerate`, "keep one value per attribute; strict consumers (PPT import, XML tooling) reject or misread duplicates");
+        if (seen.has(name)) add(errors, tagLine, "E-DUPATTR", `duplicate attribute "${name}" on <${tm[0].match(/<([A-Za-z][A-Za-z0-9-]*)/)[1]}> — invalid XML that cannot load as an image`, "keep one value per attribute; strict consumers (PPT import, XML tooling) reject or misread duplicates");
         else seen.add(name);
       }
     }
   }
+
+  for (const p of xmlProblems(source)) add(errors, p.line, "E-XML", p.message, p.fix);
 
   const tree = parseTree(source);
   const svgRoot = tree.children.find((c) => c.tag === "svg");
@@ -1292,11 +1412,19 @@ export function runCli(argv) {
   let errorCount = 0;
   let warningCount = 0;
   for (const file of files) {
-    let source;
+    let bytes;
     try {
-      source = readFileSync(file, "utf8");
+      bytes = readFileSync(file);
     } catch (e) {
       console.error(`${file}:0  ERROR  E-IO  cannot read file: ${e.message}`);
+      errorCount++;
+      continue;
+    }
+    let source;
+    try {
+      source = new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(bytes);
+    } catch {
+      console.error(formatFinding("ERROR", { file, line: 1, rule: "E-XML", message: "file is not valid UTF-8", fix: "save the SVG as UTF-8 (some Windows shells default to another encoding)" }));
       errorCount++;
       continue;
     }

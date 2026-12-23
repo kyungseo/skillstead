@@ -11,6 +11,16 @@ automated checks read the topmost released heading to confirm it matches `metada
 `SKILL.md`. The full grammar is documented at
 [`docs/VERSIONING.md`](https://github.com/kyungseo/skillstead/blob/main/docs/VERSIONING.md).
 
+## [0.12.1] — 2026-12-23
+
+- Source lint now rejects malformed XML (`E-XML`). A bare `&` as in `R&D`, a raw `<`, an unclosed or mismatched tag,
+  an HTML entity such as `&nbsp;`, a missing `xmlns`, or a file that is not UTF-8 used to pass lint, and the render
+  reported `OK` for a PNG that contained only a broken-image icon. The render now stops at the lint step with the line
+  and the fix. Files that already load as an SVG image are unaffected.
+
+Bump-Adjustment: This patch corrects the lint gate so it rejects files that never produced a usable image; the output
+of SVGs that already displayed is unchanged.
+
 ## [0.12.0] — 2026-09-12
 
 - Reuse settled visual choices, output paths, and file-creation authorization during preflight. Ask only for

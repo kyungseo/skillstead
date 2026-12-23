@@ -2,7 +2,7 @@
 // Run with: node --test skills/svg-infographic/scripts/
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { spawnSync } from "node:child_process";
@@ -488,5 +488,83 @@ test("portable positive fixtures stay clean under the duplicate-attribute rule",
   for (const f of ["portable-positive.svg", "portable-positive-sq.svg"]) {
     const r = cliRaw([CLI, join(SKINFIX, f)]);
     assert.equal(r.code, 0, `${f}: ${r.out}`);
+  }
+});
+
+// --- E-XML: anything a browser refuses to load as an image must not pass lint --------
+// Each broken body below was loaded through <img> in Chrome and failed; each valid one drew.
+const xmlDoc = (body, { attrs = 'xmlns="http://www.w3.org/2000/svg" ', before = "", after = "" } = {}) =>
+  `${before}<svg ${attrs}viewBox="0 0 100 60" width="100" height="60"><style>.t{font-size:12px}</style>${body}</svg>${after}`;
+const xmlText = (t) => xmlDoc(`<text class="t" x="5" y="20">${t}</text>`);
+const xmlErrors = (source) => lintSvg(source).errors.filter((e) => e.rule === "E-XML");
+
+test("E-XML: valid XML that merely looks unusual stays clean", () => {
+  const valid = {
+    references: xmlText("R&amp;D &#38; &#x26; &lt;"),
+    "raw > in text and attribute": xmlDoc('<text class="t" x="5" y="20" data-a="a > b">a > b</text>'),
+    "CDATA style": xmlDoc("<style><![CDATA[ g > path {fill:red} /* a & b < c */ ]]></style>"),
+    "declared entity": xmlDoc('<text class="t" x="5" y="20">&co;</text>', { before: '<!DOCTYPE svg [<!ENTITY co "Acme">]>' }),
+    "BOM, declaration, comments": xmlDoc("", { before: '\uFEFF<?xml version="1.0" encoding="UTF-8"?>\n<!-- c -->\n', after: "\n<!-- end -->\n" }),
+    "single quotes and Korean id": xmlDoc(/* lang-allow: ko-fixture */ "<g id='흐름'></g >"),
+    "declared xlink": xmlDoc('<g id="a"/><use xlink:href="#a"/>', { attrs: 'xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" ' }),
+  };
+  for (const [name, source] of Object.entries(valid)) assert.deepEqual(xmlErrors(source), [], name);
+});
+
+test("E-XML: malformed XML is an error with an actionable message", () => {
+  const broken = {
+    "bare ampersand": [xmlText("R&D"), /bare "&"/],
+    "ampersand in attribute": [xmlDoc('<g data-a="R&D"/>'), /bare "&"/],
+    "HTML entity": [xmlText("a&nbsp;b"), /"&nbsp;" is not a valid XML reference/],
+    "invalid character reference": [xmlText("&#0;"), /"&#0;" is not a valid XML reference/],
+    "bare less-than": [xmlText("a < 10"), /bare "<"/],
+    "less-than before Korean": [xmlText(/* lang-allow: ko-fixture */ "a <값"), /bare "<"/],
+    "less-than in attribute": [xmlDoc('<g data-a="a<b"/>'), /malformed <g> tag/],
+    "unquoted attribute": [xmlDoc("<rect width=10 />"), /malformed <rect> tag/],
+    "attribute without value": [xmlDoc('<rect hidden width="10"/>'), /malformed <rect> tag/],
+    "missing space between attributes": [xmlDoc('<rect width="10"height="5"/>'), /malformed <rect> tag/],
+    "unclosed element": [xmlDoc('<text class="t" x="5" y="20">x'), /<\/svg> does not match <text>/],
+    "crossed elements": [xmlDoc("<g><a></g></a>"), /<\/g> does not match <a>/],
+    "HTML void element": [xmlText("a<br>b"), /does not match <br>/],
+    "case mismatch": [xmlDoc("<G></g>"), /does not match <G>/],
+    "missing root close": [xmlDoc("").replace("</svg>", ""), /<svg> is never closed/],
+    "double hyphen in comment": [xmlDoc("<!-- a -- b -->"), /"--" inside a comment/],
+    "unclosed comment": [xmlDoc("<!-- a"), /comment is never closed/],
+    "CDATA end in text": [xmlText("a ]]> b"), /"\]\]>" is not allowed/],
+    "control character": [xmlText("a\u0008b"), /U\+0008/],
+    "text before root": [xmlDoc("", { before: "hello " }), /outside the root/],
+    "text after root": [xmlDoc("", { after: "tail" }), /outside the root/],
+    "second root": [xmlDoc("", { after: xmlDoc("") }), /second root element/],
+    "late XML declaration": [xmlDoc("", { before: '\n<?xml version="1.0"?>' }), /not at the very start/],
+    "missing xmlns": [xmlDoc("", { attrs: "" }), /has no xmlns/],
+    "undeclared prefix": [xmlDoc('<g id="a"/><use xlink:href="#a"/>'), /undeclared namespace prefix "xlink"/],
+  };
+  for (const [name, [source, expected]] of Object.entries(broken)) {
+    const errors = xmlErrors(source);
+    assert.ok(errors.some((e) => expected.test(e.message)), `${name}: ${JSON.stringify(errors)}`);
+    assert.ok(errors.every((e) => e.fix), `${name}: every finding carries a fix`);
+  }
+});
+
+test("E-XML: findings report the real line and every bare ampersand", () => {
+  const errors = xmlErrors(xmlDoc('\n<text class="t" x="5" y="20">R&D</text>\n<text class="t" x="5" y="40">Q&A</text>'));
+  assert.deepEqual(errors.map((e) => e.line), [2, 3]);
+});
+
+test("E-XML: the CLI exits non-zero for malformed XML and for non-UTF-8 bytes", () => {
+  const dir = _mkdtemp(join(_tmpdir(), "svginfo-xml-"));
+  try {
+    const amp = join(dir, "amp.svg");
+    writeFileSync(amp, xmlText("R&D"));
+    const cp949 = join(dir, "cp949.svg");
+    const [head, tail] = xmlText("@").split("@");
+    writeFileSync(cp949, Buffer.concat([Buffer.from(head), Buffer.from([0xb0, 0xaa]), Buffer.from(tail)]));
+    for (const [file, expected] of [[amp, /E-XML.*bare "&"/], [cp949, /E-XML.*not valid UTF-8/]]) {
+      const r = cliRaw([CLI, file]);
+      assert.equal(r.code, 1, r.out);
+      assert.match(r.out, expected);
+    }
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
   }
 });

@@ -75,7 +75,7 @@
   "tool": {
    "fonttools": "4.53.1",
    "brotli": "1.1.0",
-   "python": "3.12.14"
+   "python": "3.14.7"
   },
   "wrapperDigest": "sha256:f265dff7e9041e5c90e8fea0b92f43b2ba1e278e812ad6af2d28d6864a6c527f",
   "identity": [
@@ -152,9 +152,9 @@
    "id": "svg-infographic",
    "surfaceRevision": 18
   },
-  "runtimeSurfaceDigest": "sha256:de50338dacfad52b03584ef595b8c9ce096d836aae46e2abb5c2703a4f579721",
+  "runtimeSurfaceDigest": "sha256:695eb7cc8f94588fc20a18259fb1b3b74d83b3f101701fbb9baaa65e6ac38d96",
   "source": {
-   "headCommit": "c78c63e64abc7eb3998919d5bc355d84d88b13b9",
+   "headCommit": "debfcbbcab068f25e6aaea2aa8c52e1cf4649b03",
    "repoDirty": false,
    "runtimeSurfaceDirty": false
   },

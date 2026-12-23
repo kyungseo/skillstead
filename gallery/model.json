@@ -2,7 +2,7 @@
  "schemaVersion": 2,
  "generatedBy": "skillstead_validate gallery",
  "note": "Generated view. Every field is owned by the manifest, locale catalog, an input payload, a receipt or an artifact — this file is authority for none of them. `verified` attaches to the SVG only; PNGs are a present/digest inventory.",
- "runtimeSurfaceDigest": "sha256:de50338dacfad52b03584ef595b8c9ce096d836aae46e2abb5c2703a4f579721",
+ "runtimeSurfaceDigest": "sha256:695eb7cc8f94588fc20a18259fb1b3b74d83b3f101701fbb9baaa65e6ac38d96",
  "tokens": "gallery/tokens.json",
  "presentation": {
   "source": "gallery/locale.json",

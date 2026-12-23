@@ -19,6 +19,9 @@ Granular, per-change entries begin at the first public release. Earlier developm
 
 ### Skills
 
+- `svg-infographic` `0.12.1` — stop at source lint when an SVG is malformed XML or not UTF-8. Such a file passed lint
+  and rendered to a PNG that held only a broken-image icon while the command reported success. SVGs that already
+  displayed are unaffected. Existing maturity and runtime support are unchanged.
 - `github-release-guide` `0.10.0` — let the user approve eligible release steps together after reviewing one complete
   list, with a recheck and verification at every step. Name deployments and publications that a push or tag starts,
   extend first-public checks beyond repository files, compare attached files while the Release is a draft, and accept
