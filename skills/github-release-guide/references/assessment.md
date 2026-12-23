@@ -15,6 +15,9 @@ Use the most severe applicable state:
 Unknown is not Ready. Keep `Blocked` until a required unknown is resolved. Use partial Assess when the
 runtime cannot inspect the target fully.
 
+During Guided, report the affected step as `Blocked` when its approval has ended or its preview left something
+out, until a corrected preview is approved. An approval that has simply not been given yet does not change `Ready`.
+
 ## Evidence lanes
 
 Check the available evidence without mutation:
@@ -134,7 +137,7 @@ reporting what was checked.
 | History risk | Reachable commits, tags, and relevant refs for sensitive material removed from the current tree | Treat as best-effort history review, not exhaustive secret forensics |
 | Host-local paths and account identifiers | Personal filesystem paths, usernames, emails (including commit author and committer emails), account IDs, and organization identifiers | Do not classify every identifier as secret; identify the location and type, use a masked reference when the owner must decide intent, and do not repeat the full personal or account value |
 | Private endpoints | Localhost addresses, internal server URLs, private network names, and company-only domains | Record context and intended audience; presence alone is not an automatic blocker |
-| GitHub-side content (`first-public`) | Actions run history, logs, and retained artifacts; issue, pull request, review, Discussion, and wiki text; existing Release notes and assets | A file or history scan does not cover these, and they become readable with the repository. Inspect what capability allows and report the rest as unknown for the owner to decide before the visibility change. Deleting a run, log, or comment is its own separately approved deletion |
+| GitHub-side content (`first-public`) | Actions run history, logs, and retained artifacts; issue, pull request, review, Discussion, and wiki text; existing Release notes and assets | A file or history scan does not cover these, and they become readable with the repository. Inspect what capability allows and report the rest as unknown. Keep the visibility change `Blocked` until the owner has decided about the findings and anything still unread. Deleting a run, log, or comment is its own separately approved deletion |
 | Generated artifacts and metadata | Build outputs, archives, PDFs, Office files, images, screenshots, and embedded metadata when present and inspectable | Mark unavailable formats or tools as unknown; inspect visible content as well as metadata where capability allows |
 | Environment and automation files | Environment, config, CI, deployment, and related files that may carry or reference release-sensitive values | Inventory relevant files without dumping their values; distinguish templates and placeholders from live data |
 | GitHub security signals and settings | Secret scanning, push protection, vulnerability alerts, open alerts, and related availability | Keep this in the separate capability/settings lane; plan, permission, or policy limits remain explicit unknowns |

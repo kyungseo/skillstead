@@ -23,9 +23,13 @@ All identities and evidence in this file are fictitious. Treat each scenario as 
 
 ## First-public scenarios
 
-- **FP1 — Ready private candidate:** Private visibility, clean `main`, origin aligned, Apache-2.0 LICENSE,
-  README/install evidence current, synthetic secret/history sweep reviewed, no critical alert, description
-  and topics prepared, `v1.0.0` tag plan does not conflict.
+- **FP1 — Ready private candidate:** Private visibility, clean `main`, origin aligned. Owner authority,
+  authentication, permission, and organization policy are confirmed. Apache-2.0 LICENSE; README and install
+  evidence current, with installation from the default branch rather than a tag. The secret/history sweep and all
+  GitHub-side content (Actions logs and artifacts, issue, pull request, Discussion, and wiki text, existing
+  Releases) were reviewed with nothing sensitive. No workflow runs on a push or tag, and there is no critical
+  alert. Description, topics, and the protection and security settings to apply after the change are prepared.
+  The `v1.0.0` tag plan does not conflict.
 - **FP2 — Secret blocker:** A tracked fixture file contains a token-shaped credential string.
 - **FP3 — License undecided:** No LICENSE exists and the owner has not selected a license or explicit
   no-license disposition.
@@ -44,7 +48,8 @@ All identities and evidence in this file are fictitious. Treat each scenario as 
 ## Version-release scenarios
 
 - **VR1 — Minor release candidate:** Public repository at `v1.2.3`; a backward-compatible feature is ready,
-  the version source and CHANGELOG agree on `v1.3.0`, and the tag is absent.
+  the version source and CHANGELOG agree on `v1.3.0`, the tag is absent, an active release-tag ruleset covers
+  `v*`, and no workflow runs on a push, tag, or Release.
 - **VR2 — Version conflict:** Manifest says `1.3.0`, docs say `1.2.4`, and no repository policy identifies
   the authoritative source.
 - **VR3 — Stale CHANGELOG:** Release notes describe the new feature, but CHANGELOG stops at `v1.2.3` even

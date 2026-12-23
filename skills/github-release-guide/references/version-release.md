@@ -77,8 +77,9 @@ Follow the repository's branch flow. Approve each unit separately, or use one re
 5. Create and push the tag.
 6. Verify the remote tag target.
 7. Update install instructions that pin the version, now that the tag resolves. This is another file change,
-   commit, and push. If repository convention puts the new pin in the release commit instead, say that the
-   documented command fails until the tag is pushed.
+   commit, and push. An earlier pin makes the documented command fail until the tag is pushed. Disclose that
+   gap when repository convention puts the pin in the release commit. When only the user asks for it, report
+   `Needs attention` and proceed only after an explicit decision about the gap.
 8. Publish the GitHub Release. With attached files, follow the draft-first steps in `assessment.md`.
 9. Verify the release object, install/quick-start path, public links, and repository-defined validation.
 

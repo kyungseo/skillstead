@@ -27,10 +27,15 @@ automated checks read the topmost released heading to confirm it matches `metada
 ### Changed
 
 - An immutable GitHub Release now counts as release-tag protection when it is observed on the pinned tag.
-- Install instructions that pin a version are updated after the new tag resolves, or the gap is disclosed.
+- Install instructions that pin a version are updated after the new tag resolves. An earlier change needs the user's
+  explicit decision or an existing repository convention, with the gap disclosed.
+- A step whose approval has ended or whose preview was incomplete is reported as `Blocked` until a corrected preview
+  is approved.
 - Visibility warnings list GitHub's side effects, including erased stars and watchers.
 - Merged repeated tag, Release correction, visibility, and execution rules into one place each. Prohibited tag
   operations are unchanged.
+- Added 14 synthetic scenarios. Claude Code and Codex matched the answer key on these and 11 affected existing
+  scenarios after two corrective reruns; no release batch has run on a live repository yet.
 
 ## [0.9.1] — 2026-09-07
 
