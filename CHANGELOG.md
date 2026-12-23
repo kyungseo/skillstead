@@ -6,6 +6,12 @@ Granular, per-change entries begin at the first public release. Earlier developm
 
 ## Unreleased
 
+### Skills
+
+- `svg-infographic`: stop at source lint when an SVG is malformed XML or not UTF-8. Such a file passed lint and
+  rendered to a PNG that held only a broken-image icon while the command reported success. The version and
+  installation pins are unchanged until release.
+
 ### Examples
 
 - Record a comparison of `github-release-guide` `0.10.0` with agents that did not use it. Both tested runtimes made
