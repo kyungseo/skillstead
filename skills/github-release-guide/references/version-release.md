@@ -31,10 +31,15 @@ Check protection state before the tag sequence, without mutation:
    candidate default; ruleset patterns use fnmatch where `*` does not cross `/`, so a monorepo namespace
    like `pkg-a/v1.2.3` needs its own pattern. Verify match/overreach against the actual tag list.
 2. Classify applicability and severity: when the repository releases by version tag and a release-critical
-   consumer path depends on immutable tags (pinned install, tag-pinned clone, dependency, or CI), a missing
-   release-tag ruleset is `Blocked`. Other protection gaps are `Needs attention` with an explicit accepted
-   risk and a revisit trigger. A repository that releases without tags records `not-applicable` with the
-   reason — a no-risk disposition, not an accepted risk.
+   consumer path depends on fixed tags (pinned install, tag-pinned clone, dependency, or CI), a tag on that
+   path with no effective protection is `Blocked`. Other protection gaps are `Needs attention` with an
+   explicit accepted risk and a revisit trigger. A repository that releases without tags records
+   `not-applicable` with the reason — a no-risk disposition, not an accepted risk.
+   - A matching release-tag ruleset or an immutable Release counts as effective protection.
+   - Count immutability for an existing tag only when its published Release is observed as immutable. Enabling
+     the setting does not cover Releases published earlier.
+   - For the next tag, count it only when the setting is observed as enabled and a Release will be published.
+     Tell the user that the tag can still be moved until then; this window alone is not a blocker.
 3. Check the effective protection state and plan/permission capability using the settings lane in
    `assessment.md`.
 4. In Guided, do not stop at reporting the gap. Offer to apply the recommended settings directly and
@@ -63,30 +68,24 @@ from planned evidence.
 
 ## Guided sequence
 
-Follow the repository's branch flow and keep each shared approval unit separate:
+Follow the repository's branch flow. Approve each unit separately, or use one release batch for eligible steps:
 
 1. Apply approved version and release-surface changes; verify consistency.
-2. Commit or merge after its own preview, recheck, and approval.
-3. Push the approved commit/ref after its own preview, recheck, and approval.
+2. Commit or merge the approved changes.
+3. Push the approved commit/ref.
 4. Recheck public visibility, target ref/head, version source, CHANGELOG, release-note draft, and tag absence.
-5. Create and push the tag after its own preview and approval.
+5. Create and push the tag.
 6. Verify the remote tag target.
-7. Publish the GitHub Release after its own preview, recheck, and approval.
-8. Verify the release object, install/quick-start path, public links, and repository-defined validation.
+7. Update install instructions that pin the version, now that the tag resolves. This is another file change,
+   commit, and push. An earlier pin makes the documented command fail until the tag is pushed. Disclose that
+   gap when repository convention puts the pin in the release commit. When only the user asks for it, report
+   `Needs attention` and proceed only after an explicit decision about the gap.
+8. Publish the GitHub Release. With attached files, follow the draft-first steps in `assessment.md`.
+9. Verify the release object, install/quick-start path, public links, and repository-defined validation.
 
-For a remote tag that was public or distributed, has exposure history, or has unknown exposure, never move,
-overwrite, delete, delete and recreate, or reuse it. Keep Guided `Blocked` for that operation and hand it to
-a qualified human or specialist. Correct forward with a new tag and superseding or patch release.
-
-A remote tag confirmed to exist only on a limited remote surface with no public or distributed history may
-use the separate corrective-mutation gate in `assessment.md`. Reassess and preview the exact ref, old and new
-targets, downstream reachability, impact, verification, and failure state; then recheck and request explicit
-approval. A general release or correction approval never authorizes the tag operation.
-
-Classify Release metadata edits, draft deletion, published Release deletion, asset deletion/replacement, and
-access withdrawal separately with `assessment.md`. Prefer superseding or patching to deleting a published
-Release. If the target Release is immutable, disclose the permanent tag-name non-reuse consequence before
-any exact deletion preview and never offer a platform-blocked asset mutation.
+When a push or tag starts a workflow that performs a later step, verify that workflow's result instead of
+repeating the step. Follow the release-object rules in `assessment.md` for any correction to an existing tag or
+Release; a general release approval never authorizes one.
 
 ## Completion evidence
 
@@ -95,6 +94,8 @@ Require observed evidence for:
 - Remote tag points to the intended public-ready commit
 - GitHub Release exists with the intended title, notes, maturity/pre-release, and Latest disposition
 - Pinned install/clone instructions resolve
+- Attached files, downloaded without signing in, match the approved digests
+- Workflows started by the release finished with the result named in the preview
 - Release-critical compatibility/runtime/version claims match direct evidence
 - Public README, install, changelog, compare/detail links, and examples are accessible
 - Repository-defined test/build/validation passes through observed evidence, or an explicit unknown or named

@@ -7,14 +7,14 @@ version, tags, repository settings, and public visibility all need to agree. Som
 undo once other people can clone or copy the repository.
 
 `github-release-guide` helps you understand what is ready, what is still unknown, and what decision is needed
-next. It can then guide the release one approved change at a time. You remain the release authority throughout
-the process.
+next. It can then carry out the changes you approve, one at a time or as a set you have reviewed. You remain the
+release authority throughout the process.
 
 ## Start here
 
 Choose two things:
 
-1. `Assess` if you want a read-only readiness report, or `Guided` if you may approve changes one at a time after
+1. `Assess` if you want a read-only readiness report, or `Guided` if you want to approve and make changes after
    the assessment;
 2. `first-public` for an existing private repository's first public transition, or `version-release` for a new
    version of an already-public repository.
@@ -41,6 +41,16 @@ information visible and will not change the repository.
 Start with `Assess` if you are unsure. Moving to `Guided` never turns an earlier plan approval into permission
 to change the repository.
 
+### Approve one change at a time, or a reviewed set
+
+By default, `Guided` asks before each change. For a routine version release, you can instead approve the file
+changes, commit, push, tag, and new GitHub Release together. The guide first shows every step in order with its
+exact content, and only an approval given after you have seen that list counts.
+
+It still checks the current state before each step and the result after it. If anything fails or differs from the
+list, it stops, and the approval for the remaining steps ends. Changing visibility or settings, deleting or
+correcting something already published, and running the repository's own scripts always need separate approval.
+
 ## Choose the release type
 
 ### `first-public`
@@ -58,10 +68,12 @@ direct approval for that visibility change.
 Use this whenever an already-public github.com repository is preparing a new version. It is not limited to the
 first version released after the repository becomes public. The guide checks the intended version, authoritative
 version source, CHANGELOG, release notes, target commit, tag conflict, and direct install or compatibility
-evidence. File changes, commit, push, tag, and GitHub Release publication remain separate approval steps.
+evidence. If files are attached to the GitHub Release, it checks them while the Release is still a draft, because
+files on an immutable Release cannot be replaced after publication.
 
 Before the tag step it also checks release protection: whether the default branch and release tags are
-protected in a way that matches how the repository actually releases. When protection is missing and users
+protected in a way that matches how the repository actually releases. A tag ruleset or an immutable GitHub
+Release can provide that protection for tags. When protection is missing and users
 depend on pinned tags, the guide does not just report the gap — in Guided mode it offers to apply the
 recommended settings and verify the result, each as its own approved change. Declining keeps the repository
 unchanged and records the accepted risk.
@@ -77,7 +89,8 @@ become publicly accessible for the first time.
 | --- | --- | --- |
 | Credentials and secrets | API-key, token, password, and similar patterns in tracked files | It never asks for or prints the actual credential value |
 | Git history | Sensitive material that was deleted from current files but may remain in earlier commits | History review is best-effort, not exhaustive forensics |
-| Personal environment traces | Host-local paths, usernames, emails, and account or organization identifiers | It uses a location, type, and masked reference rather than repeating a full personal value; public intent still needs context |
+| GitHub content outside the files | For `first-public`: Actions run history and logs, issue and pull request text, Discussions, wiki, and existing Releases | These become readable with the repository; what cannot be inspected is reported as unknown |
+| Personal environment traces | Host-local paths, usernames, emails (including commit authors), and account or organization identifiers | It uses a location, type, and masked reference rather than repeating a full personal value; public intent still needs context |
 | Internal connections | Localhost, internal server URLs, private network names, and company-only domains | Presence alone does not block release; the intended audience must be confirmed |
 | Generated files and metadata | Build outputs, archives, PDFs, Office files, images, screenshots, and embedded metadata | It checks only formats and content available to the current runtime |
 | Configuration and automation | Environment, config, CI, and deployment files that may expose or reference sensitive values | It inventories relevant files without dumping their values |
@@ -108,7 +121,9 @@ Never provide a password, access token, or other credential value to the skill.
 - A missing critical fact stays visible as a blocker; the guide does not silently assume success.
 - Read-only assessment does not approve repository scripts, builds, scanners, or workflows. The guide previews
   an exact execution and its trust risk, asks separately, and keeps declined or unavailable evidence unknown.
-- Every material change gets its own preview and approval.
+- Every material change is previewed and approved. One approval covers several changes only when you have seen
+  the complete list first.
+- If a push, tag, or Release also starts a deployment or publication, the guide says so before asking.
 - The guide checks important state again immediately before a change. If it changed, the old approval is void.
 - Public visibility is never bundled with settings, tags, or GitHub Release publication.
 - Release metadata edits, draft deletion, published Release deletion, asset replacement, and access withdrawal
@@ -131,7 +146,7 @@ blockers, and do not change the repository.
 ```
 
 Natural-language intent selects a workflow, not mutation authority. A request to “prepare the release” still
-requires a read-only assessment first and separate approval for every file, setting, tag, or Release change.
+requires a read-only assessment first and your approval after you have seen the exact changes.
 
 ### Assess
 
@@ -151,8 +166,13 @@ Start with Assess. If it is Ready, show only the first proposed change and its i
 repository or its visibility until I approve that exact step.
 ```
 
-Asking for `Guided` mode does not approve the whole release. The guide begins with Assess and asks again before
-each later change.
+```text
+Use github-release-guide in Guided mode to release the next version of this public repository. After Assess, show
+me every step from the commit to the GitHub Release in one list so I can approve them together.
+```
+
+Asking for `Guided` mode does not approve the whole release. The guide begins with Assess and changes nothing
+until you approve a change, or a list of changes, that it has shown you.
 
 See the repository-only
 [`intent and invocation contract`](../../examples/intent-invocation-contract) for examples of how the skills

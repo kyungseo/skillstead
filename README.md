@@ -25,7 +25,7 @@ maintainer references.
 | --- | --- | --- | --- | --- |
 | [`svg-infographic`](./skills/svg-infographic) | Turning architecture notes, process flows, comparisons, and technical concepts into editable SVG + verified 2× PNG | `0.12.0` | Supported: Claude Code + Codex | Stable |
 | [`docs-claim-check`](./skills/docs-claim-check) | Checking whether public documentation claims are supported by supplied evidence | `0.11.0` | Claude Code | Stable |
-| [`github-release-guide`](./skills/github-release-guide) | Guiding a private repository's first public transition and every later version release, with separate approval before each change | `0.9.1` | Supported: Claude Code + Codex | Stable |
+| [`github-release-guide`](./skills/github-release-guide) | Guiding a private repository's first public transition and every later version release, with approval before every change | `0.10.0` | Supported: Claude Code + Codex | Stable |
 | [`writing-quality-editor`](./skills/writing-quality-editor) | Composing and revising user-facing text, plus natural English↔Korean adaptation, without inventing or changing facts, intent, voice, or operational constraints | `0.19.0` | Supported: Claude Code + Codex | Stable |
 | [`street-portrait-artist`](./skills/street-portrait-artist) | Creating a caricature, pen-and-watercolor portrait, or drawn paper-cut figure from supplied photos | `0.2.0` | Supported: ChatGPT + Codex | Experimental |
 
@@ -104,7 +104,8 @@ GitHub releases combine documentation work with changes to visibility, branches,
 Releases that can be difficult to undo. `github-release-guide` first checks readiness without changing the
 repository. It then shows each proposed change, checks the current state again, and asks for approval in two
 distinct scopes — running a repository command, and changing the repository — before verifying the result and
-moving on.
+moving on. For a routine release, you can approve the commit, push, tag, and GitHub Release together after
+reviewing one complete list.
 
 V1 can be used at two points: when an existing private github.com repository becomes public for the first time,
 and whenever that public repository publishes a new version afterward. It does not bootstrap repositories,
@@ -115,7 +116,7 @@ complete, release-critical blockers are resolved, and you explicitly choose to s
 
 [![Assess checks the repository without changing it and returns Ready, Needs attention or Blocked; Guided starts only when all three entry conditions are met; either mode works on the first-public or version-release profile](./examples/github-release-guide/mode-profile-map/mode-profile-map.en.png)](./examples/github-release-guide/mode-profile-map/mode-profile-map.en.svg)
 
-**Then, in Guided, one change at a time.** Approval is asked in two distinct scopes: running a command is
+**Then, in Guided, one change at a time by default.** Approval is asked in two distinct scopes: running a command is
 approved separately from changing the repository, and neither implies the other.
 
 [![In Guided each change is previewed and rechecked, then takes execution approval only when a command must run, always takes mutation approval, applies only what was previewed, and verifies the observed result before continuing or stopping](./examples/github-release-guide/approval-safety-loop/approval-safety-loop.en.png)](./examples/github-release-guide/approval-safety-loop/approval-safety-loop.en.svg)

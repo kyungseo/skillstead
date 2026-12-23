@@ -3,7 +3,7 @@ name: github-release-guide
 description: Assess and guide safer github.com repository releases. Use when an existing private GitHub repository becomes public for the first time, or whenever an already-public GitHub repository publishes a new version, and the user needs readiness checks, release-surface decisions, explicit mutation approvals, release notes, settings checks, or post-release verification. Supports read-only Assess and approval-gated Guided modes. Do not use for repository bootstrap, package registries, signing, cloud deployment, security audits, GitHub Enterprise, other providers, force-push, or history rewrite.
 license: LICENSE.txt
 metadata:
-  version: 0.9.1
+  version: 0.10.0
 ---
 
 # github-release-guide
@@ -82,7 +82,7 @@ If a user asks for mutation while in Assess, refuse the mutation and offer to en
 ### Guided
 
 First complete Assess, resolve release-critical blockers, and load the selected profile reference.
-Then use this state machine one approval unit at a time:
+Then use this state machine for each approval unit:
 
 ```text
 ASSESS -> PREVIEW -> RECHECK -> APPROVAL -> MUTATE -> VERIFY -> NEXT or STOP
@@ -90,12 +90,12 @@ ASSESS -> PREVIEW -> RECHECK -> APPROVAL -> MUTATE -> VERIFY -> NEXT or STOP
 
 For every material mutation:
 
-1. Preview the action, exact target, expected impact, verification, possible failure state, and rollback
-   or incident route.
+1. Preview the action, exact target, expected impact, anything the change starts automatically,
+   verification, possible failure state, and rollback or incident route.
 2. Immediately before mutation, recheck the critical preconditions used by the preview: visibility,
    target ref/head, tag, relevant settings, and release artifact state.
 3. Invalidate the prior approval if any critical state changed. Show a new preview and ask again.
-4. Execute only after explicit approval for that approval unit.
+4. Execute only after explicit approval for that approval unit or for a release batch that lists it.
 5. Verify the observed result before proposing the next unit.
 
 Treat these as distinct approval units:
@@ -109,17 +109,35 @@ Treat these as distinct approval units:
 7. GitHub Release publish or update
 8. Post-release corrective mutation
 
-Do not bundle visibility with any other approval. Before a private-to-public change, explain plainly
-that returning to private cannot recall clones, forks, caches, or copied content, and that secret/history
-scans are best-effort rather than proof of no exposure. Require a separate explicit acknowledgment
-immediately before the visibility mutation.
+Do not bundle visibility with any other approval. Before a change in either direction, explain the
+consequences listed under "Visibility change consequences" in `references/assessment.md`: public copies
+cannot be recalled, and secret/history scans are best-effort rather than proof of no exposure. Require a
+separate explicit acknowledgment immediately before the visibility mutation.
 
-Before a public-to-private access withdrawal, explain that the change stops new public access but cannot
-recall clones, forks, caches, mirrors, downloads, or earlier tag exposure. Require a separate explicit
-non-recall acknowledgment immediately before that visibility mutation as well.
+Approval authorizes only the previewed unit, or the steps listed in an approved release batch, on the
+previewed target. Silence, earlier plan approval, general release approval, or approval for a neighboring
+unit is not mutation approval.
 
-Approval authorizes only the previewed unit and target. Silence, earlier plan approval, general release
-approval, or approval for a neighboring unit is not mutation approval.
+#### Release batch: one approval for a listed set of steps
+
+Ask for approval one unit at a time by default. When no blocker or open decision remains and at least two
+remaining steps are eligible, offer once to approve them together and let the user choose.
+
+- **Eligible:** release-surface file change, commit or merge, push, tag creation or push, and publication of a
+  new GitHub Release.
+- **Never in a batch:** visibility, repository settings, deletion or any other corrective mutation, an update
+  to an already published Release, repository-provided code execution, or a step that starts a workflow whose
+  effect cannot be determined. A batch also ends before a visibility or settings change; steps after it need
+  a new approval.
+- **List first:** show every step in order with its exact target and content, using the batch preview in
+  `references/assessment.md`. Leave out a step whose exact content is not known yet. Only a direct approval
+  given after seeing that list counts; "just release it" beforehand does not.
+- **Check every step:** recheck that step's preconditions immediately before it and verify the result after it.
+  A change made by an earlier step exactly as listed is expected, not drift.
+- **Stop on any difference:** a failure, partial result, unexpected state, or need for something unlisted ends
+  the approval for every remaining step. Report what was completed, reassess, and show a new preview. The
+  same applies when the user says stop or the work resumes in a later session.
+- **One release only:** a batch covers one version of one repository and never carries over.
 
 Host-level auto-approval, permission allowlists, and unattended execution do not replace this skill's
 preview, recheck, or approval units. Before any Release-object correction, classify consumer exposure,

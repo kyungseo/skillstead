@@ -11,6 +11,32 @@ automated checks read the topmost released heading to confirm it matches `metada
 `SKILL.md`. The full grammar is documented at
 [`docs/VERSIONING.md`](https://github.com/kyungseo/skillstead/blob/main/docs/VERSIONING.md).
 
+## [0.10.0] — 2026-12-23
+
+### Added
+
+- Release batch: after seeing every step with its exact target and content, the user can approve the file change,
+  commit, push, tag, and new GitHub Release together. Each step is still rechecked and verified, and any failure
+  or difference ends the approval for the remaining steps. One-by-one approval stays the default. Visibility,
+  settings, deletion or correction, and repository code execution always need separate approval.
+- Previews now name what a push, merge, tag, or Release publication starts automatically, such as a site
+  deployment or a workflow that publishes the Release.
+- First-public checks now cover Actions run history and logs, issue and pull request text, and commit author emails.
+- Releases with attached files are checked as a draft before publication and downloaded again afterward.
+
+### Changed
+
+- An immutable GitHub Release now counts as release-tag protection when it is observed on the pinned tag.
+- Install instructions that pin a version are updated after the new tag resolves. An earlier change needs the user's
+  explicit decision or an existing repository convention, with the gap disclosed.
+- A step whose approval has ended or whose preview was incomplete is reported as `Blocked` until a corrected preview
+  is approved.
+- Visibility warnings list GitHub's side effects, including erased stars and watchers.
+- Merged repeated tag, Release correction, visibility, and execution rules into one place each. Prohibited tag
+  operations are unchanged.
+- Added 14 synthetic scenarios. Claude Code and Codex matched the answer key on these and 11 affected existing
+  scenarios after two corrective reruns; no release batch has run on a live repository yet.
+
 ## [0.9.1] — 2026-09-07
 
 ### Documentation

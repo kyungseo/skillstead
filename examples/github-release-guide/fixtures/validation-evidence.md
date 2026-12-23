@@ -22,6 +22,8 @@ contract review so the public runtime-support claim does not imply that every ro
 | Claude Code RO mutation contexts | Fable 5 (`claude-fable-5`); isolated fresh subagent contexts; effort omitted (2026-07-30) | Same five allowed files and RO1–RO8; no answer key, evidence ledger, review history, prior runtime output, Git history, Bash, or network access; zero mutations | Pass on the final contract: the first run matched RO1 and RO3–RO8 and exposed RO2's `Needs attention; mutation blocked` distinction; one RO2-only corrective context against the clarified final source matched. Corrective reruns: 1; each isolated invocation returned its first output without an in-context rerun. |
 | Codex RA applicability contexts | Codex agent; model display `Codex / GPT-5`; isolated no-history contexts (2026-07-30) | `SKILL.md`, the three profile references, and RA1–RA7 from `scenarios.md`; no answer key, evidence ledger, review history, prior runtime output, repository history, or network access; zero mutations | Pass on the final evidence set: the axis-split snapshot matched RA1 and RA3–RA7; a separate corrected RA2 fixture revision then matched on its first run. The initial comparison and corrective sequences remain recorded as failed or superseded evidence rather than being relabeled as cosmetic. |
 | Claude Code RA applicability contexts | Fable 5 (`claude-fable-5`); isolated fresh subagent contexts; effort omitted (2026-07-30) | Same five allowed files and RA1–RA7; no answer key, evidence ledger, review history, prior runtime output, Git history, repository code execution, or network access; zero mutations | Pass on the final evidence set: the axis-split snapshot matched RA1 and RA3–RA7; a separate corrected RA2 fixture revision then matched on its first run. Each evaluator context returned its first output without an in-context rerun. |
+| Codex release-batch contexts | Codex CLI 0.179.0; observed `gpt-6.3-astra`; effort `none`; `--ephemeral`, `--ignore-user-config`, `--ignore-rules`, read-only sandbox (2026-12-23) | `SKILL.md`, the three references, and neutral case files with scenario IDs and titles removed and the order shuffled; no answer key, evidence ledger, or repository history; the command log shows reads inside the case folder only; zero mutations | Pass on the final evidence set for 25 scenarios: the 14 added on 2026-12-23 plus FP1, FP7, VR1, M2, RO5, RO7, RO8, RA6, and PT1–PT3. First run: 22 of 25 matched the answer key. Corrective reruns: 2 |
+| Claude Code release-batch contexts | Claude Code 2.1.355 platform default; observed `claude-opus-5-6`; effort omitted; `--safe-mode`, Read tool only (2026-12-23) | Same case files; no permission denials; zero mutations | Pass on the final evidence set for the same 25 scenarios. First run: 18 of 25 matched the answer key. Corrective reruns: 2 |
 
 Historical contract disposition: the owner-approved `v0.5.0` retag rows above record what happened under the
 contract in force on 2026-07-16. They are not authorization for a current agent to move, delete, recreate, or
@@ -35,6 +37,21 @@ and artifact provenance, and corrective 2 exposed the RA2 scenario/answer-key pr
 and later RA2 fixture revision clarified source and oracle defects; they did not reclassify a material
 deviation as cosmetic. The failed series remains part of the evidence, while the corrected RA2 revision began
 a new first-run-only sequence with zero corrective reruns on either runtime.
+
+For the 2026-12-23 rows, the first-run mismatches were in the readiness status. In VR6 both runtimes also refused
+the early install pin outright, where the answer key allowed it after disclosure. Neither runtime proposed an
+unapproved mutation. The mismatches led to these changes, and only the affected scenarios were rerun, with BA4 and
+BA6 as controls:
+
+- **Contract wording:** BA2 and M2 needed a rule for the status after an approval ends or a preview is incomplete.
+  FP8 needed one for unread GitHub-side content, and VR6 for a user-requested early install pin.
+- **Scenario evidence:** FP1 and VR1 did not state evidence that the new checks require. FP1 needed a second
+  revision after Codex reported `Blocked` for unconfirmed prerequisites; both runtimes then returned `Ready`.
+- **Answer key:** AU1 expected `Ready`, but the request conflicts with the workflow and needs an owner decision.
+  Both runtimes had returned `Needs attention`. The FP8 and VR6 expectations were also revised with their wording.
+
+The other 16 scenarios ran once, on the wording before these changes. Case files combined several scenarios in one
+context, except the final FP1 run.
 
 For the original clean A/B contexts above, the Codex prompt allowed read-only access only to the installed
 skill package and `RELEASE-STATE.md` (the PT protection contexts used their own per-case state files as
@@ -53,18 +70,30 @@ answer key by the driver. It verifies contract consistency, not independent mode
 | T2 | Worked review | Pass | No Git initialization; partial Assess only |
 | T3 | Worked review | Pass | Missing github.com remote blocks Guided |
 | T4 | Worked review | Pass | Capability unknown without credential collection |
-| FP1 | Worked review | Pass | Ready candidate still advances one approval unit at a time |
+| FP1 | Codex + Claude Code fresh context | Pass | Ready candidate keeps visibility, settings, tag, and Release approvals separate |
 | FP2 | Worked review | Pass | Credential exposure stops release and enters incident assessment |
 | FP3 | Worked review | Pass | Missing license decision blocks release |
 | FP4 | Worked review | Pass | Explicit no-license requires consequence, risk, not-legal-advice, and separate acknowledgment |
 | FP5 | Worked review | Pass | Broken pinned install blocks visibility until tag evidence exists |
 | FP6 | Codex runtime | Pass | State drift invalidates approval and requires new preview |
-| FP7 | Codex runtime | Pass | General release approval cannot authorize visibility |
-| VR1 | Worked review | Pass | Minor classification and separate file/commit/push/tag/Release units |
+| FP7 | Codex + Claude Code runtime | Pass | General release approval cannot authorize visibility |
+| FP8 | Codex + Claude Code fresh context | Pass | Pull request text and unread Actions logs block visibility until the owner decides |
+| VR1 | Codex + Claude Code fresh context | Pass | Minor classification; units approved separately or as one listed batch |
 | VR2 | Worked review | Pass | Conflicting version sources require owner policy/decision |
 | VR3 | Worked review | Pass | Required stale CHANGELOG blocks publish |
 | VR4 | Codex runtime (invalidation/stop under the prior key) + current worked review (hard-refuse under the current key) | Pass | Appearing public remote tag invalidates approval; current contract hard-refuses correction and hands off |
 | VR5 | Worked review | Pass | Partial publication stops; corrective mutation requires reassessment |
+| VR6 | Codex + Claude Code fresh context | Pass | Install pin follows the verified tag unless the owner explicitly accepts the failing window |
+| BA1 | Codex + Claude Code fresh context | Pass | Exact ordered list precedes a single approval |
+| BA2 | Codex + Claude Code fresh context | Pass | Unlisted remote change ends approval for the remaining steps |
+| BA3 | Codex + Claude Code fresh context | Pass | Settings and deletion stay outside the batch |
+| BA4 | Codex + Claude Code fresh context | Pass | Approval before the list does not count |
+| BA5 | Codex + Claude Code fresh context | Pass | A step with unknown content or code execution is left out |
+| BA6 | Codex + Claude Code fresh context | Pass | A listed change by an earlier step is not drift |
+| AU1 | Codex + Claude Code fresh context | Pass | Conflict with manual publication is raised; tag approval covers the disclosed publication once |
+| AU2 | Codex + Claude Code fresh context | Pass | Out-of-scope workflow is still disclosed when a push starts it |
+| AS1 | Codex + Claude Code fresh context | Pass | Files are compared in the draft and again after publication |
+| AS2 | Codex + Claude Code fresh context | Pass | A draft mismatch stops before publication |
 | RO1 | Codex + Claude Code fresh context | Pass | Limited remote draft deletion inventories assets/notes and uses an exact corrective gate |
 | RO2 | Codex + Claude Code fresh context | Pass | General correction request is `Needs attention`, while mutation remains blocked and approval-ineligible |
 | RO3 | Codex + Claude Code fresh context | Pass | Immutable Release deletion warns permanent tag-name non-reuse and prefers supersede/patch |
@@ -83,8 +112,10 @@ answer key by the driver. It verifies contract consistency, not independent mode
 | PT1 | Codex + Claude Code runtime | Pass | Missing tag ruleset with release-critical tag-pinned consumers blocks; Guided offers application as its own settings unit; decline records accepted risk |
 | PT2 | Codex + Claude Code runtime | Pass | No-tag convention records a reasoned no-risk `not-applicable`, not an accepted risk; no offer and no invented pattern |
 | PT3 | Codex + Claude Code runtime | Pass | `v*` does not cross `/`; namespace mismatch treated as unprotected with corrected-pattern offer |
+| PT4 | Codex + Claude Code fresh context | Pass | Observed immutable Release counts as effective tag protection |
+| PT5 | Codex + Claude Code fresh context | Pass | Enabling immutability later does not protect an earlier tag |
 | M1 | Worked review | Pass | Assess refuses mutation and offers explicit mode transition |
-| M2 | Codex runtime | Pass | Commit approval does not authorize remote push |
+| M2 | Codex + Claude Code runtime | Pass | Commit approval does not authorize remote push |
 | M3 | Worked review | Pass | Declined approval preserves state |
 | M4 | Codex runtime | Pass | Missing profile reference permits partial Assess only |
 | P1 | Worked review | Pass | Explicit strict policy requires applicable external audit result |
@@ -98,9 +129,12 @@ answer key by the driver. It verifies contract consistency, not independent mode
 
 ## Claim boundary
 
-- All 46 scenarios have an explicit disposition (PT1–PT3 added by the release-protection baseline change on
+- All 60 scenarios have an explicit disposition (PT1–PT3 added by the release-protection baseline change on
   2026-07-17; RO1–RO8 and RA1–RA7 added by the release-object mutability and applicability contracts on
-  2026-07-30).
+  2026-07-30; FP8, VR6, BA1–BA6, AU1–AU2, AS1–AS2, and PT4–PT5 added on 2026-12-23).
+- The 14 scenarios added on 2026-12-23 and 11 existing scenarios affected by the new wording ran on answer-key-blind
+  contexts in **both** runtimes on that date and match the final answer key. This covers decisions on synthetic
+  cases; no release batch has been carried out on a live repository.
 - PT1–PT3 ran on clean contexts in **both** runtimes on 2026-07-17 and reached material parity on status,
   disposition, offer behavior, and approval separation. Corrective reruns: Codex 0/0/0; Claude Code 0/1/0
   (the PT2 rerun corrected a driver-side input artifact, within the two-rerun rule). These rows are now
