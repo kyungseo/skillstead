@@ -27,7 +27,7 @@ GitHub 릴리스 준비, 자연스럽고 정확한 글쓰기, 인물 사진을 �
 | --- | --- | --- | --- | --- |
 | [`svg-infographic`](./skills/svg-infographic/README.ko.md) | 아키텍처 설명, 작업 흐름, 비교 자료를 수정 가능한 SVG와 검증된 2× PNG로 제작 | `0.12.0` | Supported: Claude Code + Codex | Stable |
 | [`docs-claim-check`](./skills/docs-claim-check/README.ko.md) | 공개 문서의 주장이 제공된 근거로 뒷받침되는지 확인 | `0.11.0` | Claude Code | Stable |
-| [`github-release-guide`](./skills/github-release-guide/README.ko.md) | 비공개 GitHub 저장소의 첫 공개 전환 또는 공개 후 매 버전 릴리스를 점검하고 단계별로 안내 | `0.9.1` | Supported: Claude Code + Codex | Stable |
+| [`github-release-guide`](./skills/github-release-guide/README.ko.md) | 비공개 GitHub 저장소의 첫 공개 전환 또는 공개 후 매 버전 릴리스를 점검하고 단계별로 안내 | `0.10.0` | Supported: Claude Code + Codex | Stable |
 | [`writing-quality-editor`](./skills/writing-quality-editor/README.ko.md) | 사용자 문서를 처음부터 작성하거나 자연스럽게 다듬고, 사실·의도·목소리·운영 제약을 보존하면서 영어↔한국어 내용을 재구성 | `0.19.0` | Supported: Claude Code + Codex | Stable |
 | [`street-portrait-artist`](./skills/street-portrait-artist/README.ko.md) | 인물 사진으로 캐리커처, 펜·수채화 초상화 또는 손그림 종이 오림 제작 | `0.2.0` | Supported: ChatGPT + Codex | Experimental |
 
@@ -105,7 +105,8 @@ GitHub 릴리스에는 문서 수정뿐 아니라 저장소 공개 전환, 브�
 되돌리기 어려운 작업도 포함됩니다. `github-release-guide`는 먼저 저장소를 바꾸지 않고 준비 상태를
 점검합니다. 준비가 끝나면 변경할 내용과 영향을 하나씩 보여주고 현재 상태를 다시 확인한 뒤, 승인을 두
 범위로 나눠 받습니다 — 저장소 명령을 실행하는 승인과 저장소를 변경하는 승인. 승인한 작업만 실행하고
-실제 결과를 확인합니다.
+실제 결과를 확인합니다. 평소처럼 새 버전을 낼 때는 커밋, push, 태그, GitHub Release 공개까지의 전체 목록을
+보고 한 번에 승인할 수도 있습니다.
 
 V1은 두 시점에 사용할 수 있습니다. 비공개 github.com 저장소를 처음 공개 상태로 전환할 때 사용하고,
 공개된 뒤에는 새로운 버전을 릴리스할 때마다 다시 사용할 수 있습니다. 저장소 생성, 패키지 저장소 공개,
@@ -116,7 +117,7 @@ release-critical blocker를 해소한 뒤 전환을 명시적으로 선택했을
 
 [![Assess는 저장소를 바꾸지 않고 점검해 Ready·Needs attention·Blocked 중 하나를 돌려주며, Guided는 세 가지 진입 조건을 모두 충족할 때만 시작하고, 두 방식 모두 first-public 또는 version-release profile에서 동작한다](./examples/github-release-guide/mode-profile-map/mode-profile-map.ko.png)](./examples/github-release-guide/mode-profile-map/mode-profile-map.ko.svg)
 
-**그다음 Guided에서는 한 번에 하나씩.** 승인은 두 범위로 나뉩니다 — 명령 실행 승인과 저장소 변경 승인은
+**그다음 Guided에서는 기본적으로 한 번에 하나씩.** 승인은 두 범위로 나뉩니다 — 명령 실행 승인과 저장소 변경 승인은
 서로를 대신하지 않습니다.
 
 [![Guided는 변경마다 먼저 보여주고 실행 직전에 다시 확인한 뒤, 명령 실행이 필요할 때만 실행 승인을 받고 변경 승인은 언제나 받으며, 미리 보여준 것만 실행하고 실제 결과를 확인한 뒤 계속하거나 중단한다](./examples/github-release-guide/approval-safety-loop/approval-safety-loop.ko.png)](./examples/github-release-guide/approval-safety-loop/approval-safety-loop.ko.svg)
