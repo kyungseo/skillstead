@@ -30,7 +30,7 @@ folder so they cannot drift apart.
 
 | Skill | Current pinned tag | Supported runtime |
 | --- | --- | --- |
-| `svg-infographic` | `svg-infographic/v0.12.0` | Claude Code and Codex |
+| `svg-infographic` | `svg-infographic/v0.12.1` | Claude Code and Codex |
 | `docs-claim-check` | `docs-claim-check/v0.11.0` | Claude Code |
 | `github-release-guide` | `github-release-guide/v0.10.0` | Claude Code and Codex |
 | `writing-quality-editor` | `writing-quality-editor/v0.19.0` | Claude Code and Codex |
@@ -46,14 +46,14 @@ does not use the filesystem scopes in this guide.
 
 ## `svg-infographic`
 
-- Current release: `svg-infographic/v0.12.0`
+- Current release: `svg-infographic/v0.12.1`
 - Supported runtime: Claude Code and Codex
 - Package guide: [`skills/svg-infographic/README.md`](../skills/svg-infographic/README.md)
 
 Paste this into Claude Code or Codex:
 
 ```text
-Install this Skillstead skill globally from the pinned GitHub folder: https://github.com/kyungseo/skillstead/tree/svg-infographic/v0.12.0/skills/svg-infographic
+Install this Skillstead skill globally from the pinned GitHub folder: https://github.com/kyungseo/skillstead/tree/svg-infographic/v0.12.1/skills/svg-infographic
 ```
 
 Copying or discovering `svg-infographic` does not require Node.js. Node.js 18+ is needed only for its automated
