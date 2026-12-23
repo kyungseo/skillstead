@@ -32,7 +32,7 @@ folder so they cannot drift apart.
 | --- | --- | --- |
 | `svg-infographic` | `svg-infographic/v0.12.0` | Claude Code and Codex |
 | `docs-claim-check` | `docs-claim-check/v0.11.0` | Claude Code |
-| `github-release-guide` | `github-release-guide/v0.9.1` | Claude Code and Codex |
+| `github-release-guide` | `github-release-guide/v0.10.0` | Claude Code and Codex |
 | `writing-quality-editor` | `writing-quality-editor/v0.19.0` | Claude Code and Codex |
 | `street-portrait-artist` | `street-portrait-artist/v0.2.0` | ChatGPT and Codex |
 
@@ -90,14 +90,14 @@ establish a public support claim.
 
 ## `github-release-guide`
 
-- Current release: `github-release-guide/v0.9.1`
+- Current release: `github-release-guide/v0.10.0`
 - Supported runtime: Claude Code and Codex
 - Package guide: [`skills/github-release-guide/README.md`](../skills/github-release-guide/README.md)
 
 Paste this into Claude Code or Codex:
 
 ```text
-Install this Skillstead skill globally from the pinned GitHub folder: https://github.com/kyungseo/skillstead/tree/github-release-guide/v0.9.1/skills/github-release-guide
+Install this Skillstead skill globally from the pinned GitHub folder: https://github.com/kyungseo/skillstead/tree/github-release-guide/v0.10.0/skills/github-release-guide
 ```
 
 Installation adds the reusable guidance only. It does not approve a repository visibility change, tag, GitHub
@@ -183,7 +183,7 @@ temporary path. For another skill, replace the tag and folder together with the 
 #### Claude Code — macOS/Linux
 
 ```bash
-git clone --depth 1 --branch github-release-guide/v0.9.1 https://github.com/kyungseo/skillstead.git /tmp/skillstead
+git clone --depth 1 --branch github-release-guide/v0.10.0 https://github.com/kyungseo/skillstead.git /tmp/skillstead
 mkdir -p ~/.claude/skills
 cp -R /tmp/skillstead/skills/github-release-guide ~/.claude/skills/
 ```
@@ -191,7 +191,7 @@ cp -R /tmp/skillstead/skills/github-release-guide ~/.claude/skills/
 #### Codex — macOS/Linux
 
 ```bash
-git clone --depth 1 --branch github-release-guide/v0.9.1 https://github.com/kyungseo/skillstead.git /tmp/skillstead
+git clone --depth 1 --branch github-release-guide/v0.10.0 https://github.com/kyungseo/skillstead.git /tmp/skillstead
 mkdir -p ~/.codex/skills
 cp -R /tmp/skillstead/skills/github-release-guide ~/.codex/skills/
 ```
@@ -199,7 +199,7 @@ cp -R /tmp/skillstead/skills/github-release-guide ~/.codex/skills/
 #### Claude Code — Windows PowerShell
 
 ```powershell
-git clone --depth 1 --branch github-release-guide/v0.9.1 https://github.com/kyungseo/skillstead.git "$env:TEMP\skillstead"
+git clone --depth 1 --branch github-release-guide/v0.10.0 https://github.com/kyungseo/skillstead.git "$env:TEMP\skillstead"
 New-Item -ItemType Directory -Force "$env:USERPROFILE\.claude\skills" | Out-Null
 Copy-Item -Recurse -Force "$env:TEMP\skillstead\skills\github-release-guide" "$env:USERPROFILE\.claude\skills\"
 ```
@@ -207,7 +207,7 @@ Copy-Item -Recurse -Force "$env:TEMP\skillstead\skills\github-release-guide" "$e
 #### Codex — Windows PowerShell
 
 ```powershell
-git clone --depth 1 --branch github-release-guide/v0.9.1 https://github.com/kyungseo/skillstead.git "$env:TEMP\skillstead"
+git clone --depth 1 --branch github-release-guide/v0.10.0 https://github.com/kyungseo/skillstead.git "$env:TEMP\skillstead"
 New-Item -ItemType Directory -Force "$env:USERPROFILE\.codex\skills" | Out-Null
 Copy-Item -Recurse -Force "$env:TEMP\skillstead\skills\github-release-guide" "$env:USERPROFILE\.codex\skills\"
 ```
@@ -219,7 +219,7 @@ Run these commands from the target repository root.
 #### Claude Code — macOS/Linux
 
 ```bash
-git clone --depth 1 --branch github-release-guide/v0.9.1 https://github.com/kyungseo/skillstead.git /tmp/skillstead
+git clone --depth 1 --branch github-release-guide/v0.10.0 https://github.com/kyungseo/skillstead.git /tmp/skillstead
 mkdir -p .claude/skills
 cp -R /tmp/skillstead/skills/github-release-guide .claude/skills/
 ```
@@ -227,7 +227,7 @@ cp -R /tmp/skillstead/skills/github-release-guide .claude/skills/
 #### Codex — macOS/Linux
 
 ```bash
-git clone --depth 1 --branch github-release-guide/v0.9.1 https://github.com/kyungseo/skillstead.git /tmp/skillstead
+git clone --depth 1 --branch github-release-guide/v0.10.0 https://github.com/kyungseo/skillstead.git /tmp/skillstead
 mkdir -p .agents/skills
 cp -R /tmp/skillstead/skills/github-release-guide .agents/skills/
 ```
@@ -235,7 +235,7 @@ cp -R /tmp/skillstead/skills/github-release-guide .agents/skills/
 #### Claude Code — Windows PowerShell
 
 ```powershell
-git clone --depth 1 --branch github-release-guide/v0.9.1 https://github.com/kyungseo/skillstead.git "$env:TEMP\skillstead"
+git clone --depth 1 --branch github-release-guide/v0.10.0 https://github.com/kyungseo/skillstead.git "$env:TEMP\skillstead"
 New-Item -ItemType Directory -Force ".claude\skills" | Out-Null
 Copy-Item -Recurse -Force "$env:TEMP\skillstead\skills\github-release-guide" ".claude\skills\"
 ```
@@ -243,7 +243,7 @@ Copy-Item -Recurse -Force "$env:TEMP\skillstead\skills\github-release-guide" ".c
 #### Codex — Windows PowerShell
 
 ```powershell
-git clone --depth 1 --branch github-release-guide/v0.9.1 https://github.com/kyungseo/skillstead.git "$env:TEMP\skillstead"
+git clone --depth 1 --branch github-release-guide/v0.10.0 https://github.com/kyungseo/skillstead.git "$env:TEMP\skillstead"
 New-Item -ItemType Directory -Force ".agents\skills" | Out-Null
 Copy-Item -Recurse -Force "$env:TEMP\skillstead\skills\github-release-guide" ".agents\skills\"
 ```

@@ -32,7 +32,7 @@ Skillstead의 각 스킬은 폴더 하나로 설치하는 독립 패키지입니
 | --- | --- | --- |
 | `svg-infographic` | `svg-infographic/v0.12.0` | Claude Code와 Codex |
 | `docs-claim-check` | `docs-claim-check/v0.11.0` | Claude Code |
-| `github-release-guide` | `github-release-guide/v0.9.1` | Claude Code와 Codex |
+| `github-release-guide` | `github-release-guide/v0.10.0` | Claude Code와 Codex |
 | `writing-quality-editor` | `writing-quality-editor/v0.19.0` | Claude Code와 Codex |
 | `street-portrait-artist` | `street-portrait-artist/v0.2.0` | ChatGPT와 Codex |
 
@@ -90,14 +90,14 @@ Claude Code에 다음 한 줄을 붙여 넣으세요.
 
 ## `github-release-guide`
 
-- 현재 릴리스: `github-release-guide/v0.9.1`
+- 현재 릴리스: `github-release-guide/v0.10.0`
 - 지원 실행 환경: Claude Code와 Codex
 - 패키지 안내: [`skills/github-release-guide/README.ko.md`](../skills/github-release-guide/README.ko.md)
 
 Claude Code나 Codex에 다음 한 줄을 붙여 넣으세요.
 
 ```text
-다음 고정 GitHub 폴더의 Skillstead 스킬을 전역으로 설치해 줘: https://github.com/kyungseo/skillstead/tree/github-release-guide/v0.9.1/skills/github-release-guide
+다음 고정 GitHub 폴더의 Skillstead 스킬을 전역으로 설치해 줘: https://github.com/kyungseo/skillstead/tree/github-release-guide/v0.10.0/skills/github-release-guide
 ```
 
 설치는 재사용 가능한 안내만 추가합니다. 저장소 공개 전환, tag, GitHub Release, 설정 변경, 파괴적 정리,
@@ -182,7 +182,7 @@ Windows에서 `~`는 `%USERPROFILE%`을 뜻합니다. 새로 복사한 스킬이
 #### Claude Code — macOS/Linux
 
 ```bash
-git clone --depth 1 --branch github-release-guide/v0.9.1 https://github.com/kyungseo/skillstead.git /tmp/skillstead
+git clone --depth 1 --branch github-release-guide/v0.10.0 https://github.com/kyungseo/skillstead.git /tmp/skillstead
 mkdir -p ~/.claude/skills
 cp -R /tmp/skillstead/skills/github-release-guide ~/.claude/skills/
 ```
@@ -190,7 +190,7 @@ cp -R /tmp/skillstead/skills/github-release-guide ~/.claude/skills/
 #### Codex — macOS/Linux
 
 ```bash
-git clone --depth 1 --branch github-release-guide/v0.9.1 https://github.com/kyungseo/skillstead.git /tmp/skillstead
+git clone --depth 1 --branch github-release-guide/v0.10.0 https://github.com/kyungseo/skillstead.git /tmp/skillstead
 mkdir -p ~/.codex/skills
 cp -R /tmp/skillstead/skills/github-release-guide ~/.codex/skills/
 ```
@@ -198,7 +198,7 @@ cp -R /tmp/skillstead/skills/github-release-guide ~/.codex/skills/
 #### Claude Code — Windows PowerShell
 
 ```powershell
-git clone --depth 1 --branch github-release-guide/v0.9.1 https://github.com/kyungseo/skillstead.git "$env:TEMP\skillstead"
+git clone --depth 1 --branch github-release-guide/v0.10.0 https://github.com/kyungseo/skillstead.git "$env:TEMP\skillstead"
 New-Item -ItemType Directory -Force "$env:USERPROFILE\.claude\skills" | Out-Null
 Copy-Item -Recurse -Force "$env:TEMP\skillstead\skills\github-release-guide" "$env:USERPROFILE\.claude\skills\"
 ```
@@ -206,7 +206,7 @@ Copy-Item -Recurse -Force "$env:TEMP\skillstead\skills\github-release-guide" "$e
 #### Codex — Windows PowerShell
 
 ```powershell
-git clone --depth 1 --branch github-release-guide/v0.9.1 https://github.com/kyungseo/skillstead.git "$env:TEMP\skillstead"
+git clone --depth 1 --branch github-release-guide/v0.10.0 https://github.com/kyungseo/skillstead.git "$env:TEMP\skillstead"
 New-Item -ItemType Directory -Force "$env:USERPROFILE\.codex\skills" | Out-Null
 Copy-Item -Recurse -Force "$env:TEMP\skillstead\skills\github-release-guide" "$env:USERPROFILE\.codex\skills\"
 ```
@@ -218,7 +218,7 @@ Copy-Item -Recurse -Force "$env:TEMP\skillstead\skills\github-release-guide" "$e
 #### Claude Code — macOS/Linux
 
 ```bash
-git clone --depth 1 --branch github-release-guide/v0.9.1 https://github.com/kyungseo/skillstead.git /tmp/skillstead
+git clone --depth 1 --branch github-release-guide/v0.10.0 https://github.com/kyungseo/skillstead.git /tmp/skillstead
 mkdir -p .claude/skills
 cp -R /tmp/skillstead/skills/github-release-guide .claude/skills/
 ```
@@ -226,7 +226,7 @@ cp -R /tmp/skillstead/skills/github-release-guide .claude/skills/
 #### Codex — macOS/Linux
 
 ```bash
-git clone --depth 1 --branch github-release-guide/v0.9.1 https://github.com/kyungseo/skillstead.git /tmp/skillstead
+git clone --depth 1 --branch github-release-guide/v0.10.0 https://github.com/kyungseo/skillstead.git /tmp/skillstead
 mkdir -p .agents/skills
 cp -R /tmp/skillstead/skills/github-release-guide .agents/skills/
 ```
@@ -234,7 +234,7 @@ cp -R /tmp/skillstead/skills/github-release-guide .agents/skills/
 #### Claude Code — Windows PowerShell
 
 ```powershell
-git clone --depth 1 --branch github-release-guide/v0.9.1 https://github.com/kyungseo/skillstead.git "$env:TEMP\skillstead"
+git clone --depth 1 --branch github-release-guide/v0.10.0 https://github.com/kyungseo/skillstead.git "$env:TEMP\skillstead"
 New-Item -ItemType Directory -Force ".claude\skills" | Out-Null
 Copy-Item -Recurse -Force "$env:TEMP\skillstead\skills\github-release-guide" ".claude\skills\"
 ```
@@ -242,7 +242,7 @@ Copy-Item -Recurse -Force "$env:TEMP\skillstead\skills\github-release-guide" ".c
 #### Codex — Windows PowerShell
 
 ```powershell
-git clone --depth 1 --branch github-release-guide/v0.9.1 https://github.com/kyungseo/skillstead.git "$env:TEMP\skillstead"
+git clone --depth 1 --branch github-release-guide/v0.10.0 https://github.com/kyungseo/skillstead.git "$env:TEMP\skillstead"
 New-Item -ItemType Directory -Force ".agents\skills" | Out-Null
 Copy-Item -Recurse -Force "$env:TEMP\skillstead\skills\github-release-guide" ".agents\skills\"
 ```
