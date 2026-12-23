@@ -40,7 +40,7 @@
 | --- | --- |
 | `main` | deletion 차단, non-fast-forward 차단, PR 필수, CI가 있으면 required checks |
 | `develop` | deletion 차단, non-fast-forward 차단, PR 필수 |
-| Release tags | 기존 tag의 update/deletion을 막는다. 정상적인 새 release tag는 만들 수 있도록 creation은 제한하지 않는다. Admin bypass는 필요한 관리자에게만 허용한다. **적용 대상:** version tag로 release하는 repository. Tag 없이 release하는 repository만 근거를 남기고 not-applicable로 처리한다. **없을 때의 심각도:** pinned install, tag-pinned clone·dependency·CI처럼 변경되지 않는 tag에 의존하는 중요한 사용 경로가 있으면 `Blocked`. 그 밖에는 `Needs attention`으로 기록하고 accepted risk와 재검토 조건을 남긴다. |
+| Release tags | 기존 tag의 update/deletion을 막는다. 정상적인 새 release tag는 만들 수 있도록 creation은 제한하지 않는다. Admin bypass는 필요한 관리자에게만 허용한다. **적용 대상:** version tag로 release하는 repository. Tag 없이 release하는 repository만 근거를 남기고 not-applicable로 처리한다. Tag에 연결된 Release가 immutable인 것을 확인했다면 이것도 보호로 인정한다. **둘 다 없을 때의 심각도:** pinned install, tag-pinned clone·dependency·CI처럼 변경되지 않는 tag에 의존하는 중요한 사용 경로가 있으면 `Blocked`. 그 밖에는 `Needs attention`으로 기록하고 accepted risk와 재검토 조건을 남긴다. |
 
 tag pattern은 repo의 실제 release convention에서 도출한다. `v*`는 candidate default일 뿐이며,
 GitHub ruleset의 `fnmatch`에서 `*`는 `/`를 넘지 않으므로 monorepo의 `pkg-a/v1.2.3` 같은 namespace에는
@@ -82,7 +82,7 @@ gh api repos/OWNER/REPO/vulnerability-alerts -i
 gh api repos/OWNER/REPO/rulesets
 ```
 
-plan 제약 (2026-07-17 확인 — GitHub 정책 변동 가능, 불가 시 확인 날짜와 함께 기록):
+plan 제약 (2026-12-23 확인 — GitHub 정책 변동 가능, 불가 시 확인 날짜와 함께 기록):
 **GitHub Free와 Free for organizations는 public repo의 rulesets·protected branches를 지원하고,
 private repo에는 Pro/Team/Enterprise가 필요하다.** private repo에서 설정을 시도하기 전에 visibility와
 plan을 먼저 확인한다. 그 외 일부 security 기능도 plan·visibility에 따라 제한될 수 있다.

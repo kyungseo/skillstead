@@ -24,8 +24,9 @@ If any prerequisite is unavailable, perform only the possible partial Assess and
 3. Check the clean baseline according to repository convention: worktree, active/release-blocking work,
    stale public status, backlog exposure, README/manual/examples, LICENSE disposition, CONTRIBUTING
    disposition, and generated artifacts.
-4. Perform a best-effort sensitive-information and history-risk sweep. A clean scan is not proof that
-   nothing sensitive exists.
+4. Perform a best-effort sensitive-information and history-risk sweep, including the GitHub-side content in
+   `assessment.md` such as Actions logs and pull request text. A clean scan is not proof that nothing
+   sensitive exists.
 5. Apply the separate workflow-automation and artifact-provenance axes in `assessment.md`. Classify each axis
    from its own evidence and do not infer one from the other. Then review repository-defined
    dependency/test/build evidence and GitHub security alerts.
@@ -38,30 +39,26 @@ If any prerequisite is unavailable, perform only the possible partial Assess and
 
 ## Guided sequence
 
-Keep approval units separate and follow the shared state machine:
+Follow the shared state machine. Approve each unit separately, or use one release batch for eligible steps
+among 1-4. Steps 6-8 always need their own approval:
 
 1. Make and verify approved release-surface file changes.
-2. Commit or merge the public-ready state after a dedicated preview and approval.
-3. Push the approved commit/ref after a dedicated preview and approval.
-4. Create and push a required tag after a dedicated preview and approval. Verify pinned instructions can
-   resolve it before visibility changes.
+2. Commit or merge the public-ready state.
+3. Push the approved commit/ref.
+4. Create and push a required tag. Verify pinned instructions can resolve it before visibility changes.
 5. Re-run the clean baseline, critical-alert check, target identity, remote head, tag, and visibility checks.
-6. Present the visibility-specific irreversibility warning and best-effort scan limitation. Ask for a
-   separate explicit acknowledgment immediately before mutation.
+6. Present the private-to-public consequences in `assessment.md` and the best-effort scan limitation. Ask
+   for a separate explicit acknowledgment immediately before mutation.
 7. Change visibility only after that acknowledgment; do not batch settings or release publication with it.
 8. Verify public visibility immediately, then preview and apply each settings unit separately.
-9. Publish the GitHub Release only after a separate preview, recheck, and approval.
+9. Publish the GitHub Release after its own preview, recheck, and approval. With attached files, follow the
+   draft-first steps in `assessment.md`.
 10. Run post-public verification and record the observed evidence and accepted risks.
 
 Before visibility changes, a pushed tag may still be a `limited remote surface` only when evidence shows no
-public or distributed exposure. Any correction still needs its own exact preview, recheck, and approval.
-After visibility becomes public—or whenever prior exposure is unknown—do not move, overwrite, delete,
-delete and recreate, or reuse that tag; use a new tag and superseding release path or hand off to a
-qualified human or specialist.
-
-Treat a later public-to-private change as access withdrawal, not rollback. It requires its own visibility
-approval and a separate explicit non-recall acknowledgment immediately before mutation. It cannot recall
-clones, forks, caches, mirrors, downloaded assets, or earlier tag exposure.
+public or distributed exposure. Once the repository is public, or whenever prior exposure is unknown, treat
+the tag as public. Follow the release-object rules in `assessment.md` for any tag or Release correction and
+for a later return to private.
 
 ## Post-public verification
 
@@ -74,6 +71,7 @@ Verify directly where capability allows:
   ruleset state matching the planned release convention (or a recorded not-applicable disposition),
   long-lived branch deletion safety, vulnerability alerts, secret scanning, push protection, and open alerts
 - Tag target, GitHub Release title/notes, pinned install link, and any compare/detail links
+- Attached files, downloaded without signing in, against the approved digests
 - Release-critical artifact origin or provenance evidence that the repository uses or claims
 
 Record settings that are unavailable because of plan, account, permission, or policy, with a reason and

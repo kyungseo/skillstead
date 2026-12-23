@@ -6,6 +6,18 @@ Granular, per-change entries begin at the first public release. Earlier developm
 
 ## Unreleased
 
+### Skills
+
+- Prepare the next `github-release-guide` version: optional single approval for a complete list of release steps,
+  disclosure of automatic deployments and publications, first-public checks beyond repository files, draft-first
+  checks for attached files, and recognition of immutable Releases as tag protection. The published version and
+  installation pins are unchanged.
+
+### Playbooks
+
+- Accept an observed immutable Release as release-tag protection in the recurring protection checkpoint and the
+  settings template, and re-verify the plan limits on 2026-12-23.
+
 ### Examples
 
 - Add three context-sensitive Korean editing/preservation pairs (F37–F39) for `writing-quality-editor`, with

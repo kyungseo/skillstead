@@ -30,7 +30,7 @@ The files serve these purposes:
 | Mode | Result |
 | --- | --- |
 | `Assess` | Reads available information without changing the repository. It reports readiness, explains known and unknown information, and gives one safest next step. |
-| `Guided` | Shows one proposed change and its impact, checks the current state again, then asks for approval in two distinct scopes — running a repository command, and changing the repository — before performing only that change and verifying the result. |
+| `Guided` | Shows one proposed change and its impact, checks the current state again, then asks for approval in two distinct scopes — running a repository command, and changing the repository — before performing only that change and verifying the result. Eligible release steps can also be approved together from one complete list. |
 
 Use the first-public profile once when an existing private github.com repository becomes public. Afterward, use
 the version-release profile for every new version published from that public repository. Repository creation,
@@ -49,7 +49,8 @@ chooses to switch.
 
 **Approval safety loop** — how Guided carries out one change. Execution approval is asked only where a
 repository command must run; mutation approval is asked before any change on either path. Neither implies the
-other, and a state change at the recheck voids both.
+other, and a state change at the recheck voids both. When the user approves a listed release batch, mutation
+approval is given once for the list; the recheck and verification still happen for every step.
 
 [![In Guided each change is previewed and rechecked, then takes execution approval only when a command must run, always takes mutation approval, applies only what was previewed, and verifies the observed result before continuing or stopping](./approval-safety-loop/approval-safety-loop.en.png)](./approval-safety-loop/approval-safety-loop.en.svg)
 

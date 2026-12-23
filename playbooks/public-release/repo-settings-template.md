@@ -39,7 +39,7 @@ Recommended rules:
 | --- | --- |
 | `main` | Block deletion and non-fast-forward pushes; require pull requests and, when CI exists, required checks |
 | `develop` | Block deletion and non-fast-forward pushes; require pull requests |
-| Release tags | Block updates and deletion of existing tags. Keep creation unrestricted so normal release tags can be created while published anchors remain immutable. Allow only a narrow administrative bypass. **Applicability:** repositories that release from version tags need this protection; only repositories that release without tags may mark it not applicable, with evidence. **Severity when absent:** `Blocked` if a release-critical consumer depends on immutable tags—pinned installation, tag-pinned clone, dependency, or CI—and otherwise `Needs attention` with explicit accepted risk and a revisit trigger. |
+| Release tags | Block updates and deletion of existing tags. Keep creation unrestricted so normal release tags can be created while published anchors remain immutable. Allow only a narrow administrative bypass. **Applicability:** repositories that release from version tags need this protection; only repositories that release without tags may mark it not applicable, with evidence. An immutable Release observed on the tag also protects it. **Severity when neither is present:** `Blocked` if a release-critical consumer depends on immutable tags—pinned installation, tag-pinned clone, dependency, or CI—and otherwise `Needs attention` with explicit accepted risk and a revisit trigger. |
 
 Derive the tag pattern from the repository's actual release convention. `v*` is only a candidate default. In
 GitHub ruleset `fnmatch`, `*` does not cross `/`, so a monorepo namespace such as `pkg-a/v1.2.3` needs a separate
@@ -84,7 +84,7 @@ gh api repos/OWNER/REPO/vulnerability-alerts -i
 gh api repos/OWNER/REPO/rulesets
 ```
 
-Plan constraints, verified 2026-07-17 and subject to GitHub policy changes: **GitHub Free and Free for
+Plan constraints, verified 2026-12-23 and subject to GitHub policy changes: **GitHub Free and Free for
 organizations support rulesets and protected branches for public repositories. Private repositories require
 GitHub Pro, Team, or Enterprise.** Check visibility and plan before attempting configuration on a private
 repository. Other security features may also depend on plan and visibility. If a setting is unavailable, record
