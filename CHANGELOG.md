@@ -8,6 +8,9 @@ Granular, per-change entries begin at the first public release. Earlier developm
 
 ### Examples
 
+- Record a comparison of `github-release-guide` `0.10.0` with agents that did not use it. Both tested runtimes made
+  nearly the same decisions without the skill; release-tag protection was the one clear difference. The package,
+  installation pins, and support labels are unchanged.
 - Add three context-sensitive Korean editing/preservation pairs (F37–F39) for `writing-quality-editor`, with
   isolated inputs, semantic correction criteria, exact no-edit controls, and six bounded first-run observations.
   This is a repository-only fixture addition; the 0.19.0 package, installation pins, and support claims are unchanged.

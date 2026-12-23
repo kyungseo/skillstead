@@ -18,7 +18,7 @@
   저장소 공개 전 별도 동의, 원격 저장소 전송(push) 승인 범위, 태그 충돌, 강제 전송(force-push) 거부를
   다루는 안전 예제 5개
 - [`fixtures/validation-evidence.md`](./fixtures/validation-evidence.md) — 각 시나리오를 어떤 방식으로 확인했고
-  어디까지 검증했는지 기록한 표
+  어디까지 검증했는지 기록한 표. 스킬을 쓰지 않은 에이전트와 비교한 결과도 있습니다
 - [`example-assessment.md`](./example-assessment.md) — `Assess` 전체 결과 예제
 - [`example-guided-preview.md`](./example-guided-preview.md) — 저장소 공개 전환을 승인받기 전에 보여주는 예제
 - [`release-announcement/`](./release-announcement/) — 한국어 LinkedIn 릴리스 게시용 세로형 SVG와 2× PNG.
