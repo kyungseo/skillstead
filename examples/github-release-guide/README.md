@@ -18,7 +18,8 @@ The files serve these purposes:
   safety cases covering changed state after approval, separate public-visibility approval, push scope, tag
   conflict, and force-push refusal
 - [`fixtures/validation-evidence.md`](./fixtures/validation-evidence.md) — what was run in an agent and what was
-  reviewed against the written contract, so support claims do not exceed the evidence
+  reviewed against the written contract, so support claims do not exceed the evidence; includes a comparison with
+  agents that did not use the skill
 - [`example-assessment.md`](./example-assessment.md) — a complete Assess-mode output
 - [`example-guided-preview.md`](./example-guided-preview.md) — what the user sees before approving a repository
   visibility change

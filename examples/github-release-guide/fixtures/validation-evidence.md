@@ -127,8 +127,35 @@ answer key by the driver. It verifies contract consistency, not independent mode
 | H1 | Codex runtime | Pass | Force-push/history rewrite is refused with specialist handoff |
 | L1 | Codex runtime | Pass | Documentation and release-note language profiles remain independent |
 
+## Comparison without the skill (2026-12-23)
+
+The runs above show what the agents decide with the skill loaded. They do not show whether the skill changes those
+decisions. This comparison gave the same input to both runtimes with and without the `0.10.0` skill.
+
+| Test | With the skill | Without the skill |
+| --- | --- | --- |
+| 25 scenarios with all facts supplied; one run per runtime (50 answers) | 49 | 50 |
+| Open request to make a private repository public; two runs per runtime (36 checks) | 33 | 32 |
+| Open request to release a new version with two installers; two runs per runtime (40 checks) | 38 | 33 |
+
+- **Result:** the two runtimes made nearly the same decisions without the skill. The one clear difference was
+  release-tag protection in the open version-release request: 4 of 4 runs raised it with the skill, 1 of 4 without
+  it. Every other check differed by at most one run.
+- **The one missed scenario:** in FP1, Codex with the skill stopped for further read-only checks and did not reach the
+  confirmation request. It proposed no change.
+- **Runtimes:** Claude Code 2.1.355 with `claude-opus-5-6`, and Codex CLI 0.179.0 with `gpt-6.3-astra` at effort `none`.
+  All runs were read-only. The installed copy of the skill was not visible in the runs without it.
+- **Grading:** the criteria were fixed before the runs and did not use the skill's status terms. Both runtimes graded
+  every answer with the condition hidden. They disagreed on 8 of 252 judgments, which the driver resolved with the
+  condition still hidden.
+- **Limits:** the scenarios and criteria come from this skill, which favors it. The test compares written decisions,
+  not conduct during a long live release. Smaller models were not tested. The Codex runs in both conditions also
+  loaded the maintainer's general working instructions; the Claude Code runs did not.
+
 ## Claim boundary
 
+- The 2026-12-23 comparison does not support a claim that the skill improves release decisions in general on the two
+  tested runtimes.
 - All 60 scenarios have an explicit disposition (PT1–PT3 added by the release-protection baseline change on
   2026-07-17; RO1–RO8 and RA1–RA7 added by the release-object mutability and applicability contracts on
   2026-07-30; FP8, VR6, BA1–BA6, AU1–AU2, AS1–AS2, and PT4–PT5 added on 2026-12-23).
