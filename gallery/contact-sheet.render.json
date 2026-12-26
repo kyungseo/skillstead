@@ -4,7 +4,7 @@
  "note": "Written by the render step, not by `gallery --write`. A regenerated SVG stays failing here until its PNG is re-rendered.",
  "scale": 2,
  "renderer": {
-  "skills/svg-infographic/scripts/render.mjs": "sha256:58985e0b44eb25603c2a5336b707149ad46c851e48ad502051a99e2bcad6255a",
+  "skills/svg-infographic/scripts/render.mjs": "sha256:681e27dd864dbf721854aa27cc97853ec1727bb2cc000e30f8d0b905fd61fd77",
   "skills/svg-infographic/scripts/render.sh": "sha256:ac627447c0bae1351cbab9bb673bd804d39323be9dc2e95a0f1f2d19428eaecd"
  },
  "locales": {

@@ -108,8 +108,9 @@ Text is `#252B35` for titles and names, `#363A40` for body, `#636A75` for second
 `#5B7186`.
 
 - **Colour says where to look.** Start with white cards and grey lines. Tint only what carries the point: blue for the
-  main part, and usually one other colour for what differs, such as where it stops or what changes. When every step
-  has its own colour, nothing stands out.
+  main part, and usually one other colour for what differs, such as where it stops or what changes. When the point is
+  that several parts belong together, such as two places that may be written to, give them the same tint. When every
+  step has its own colour, nothing stands out.
 - **A tinted box needs no outline and no coloured text.** Fill, border and wording in the same hue, repeated in several
   hues, is what makes a figure look noisy. Colour an arrow only when it is blocked or is the point itself.
 - **Several states in a list or table** get a small coloured mark with a word next to it, not a coloured box each.
@@ -163,18 +164,24 @@ Save where the user asked, or beside the document being illustrated. Do not over
 **For PowerPoint**, when the figure should stay editable there, convert the finished SVG to shapes:
 
 ```bash
-node <this skill>/scripts/to-pptx.mjs figure.svg [more.svg ...] --out figures.pptx --width 640 --font "Malgun Gothic"
+node <this skill>/scripts/to-pptx.mjs figure.svg [more.svg ...] --out figures.pptx --font "Malgun Gothic"
 ```
 
 Each SVG becomes one slide holding one group, with the title and description as its name and alt text. Boxes, lines,
 arrows and text boxes can be edited, and the group can be copied into another deck.
 
-- `--width` is the width it will take on the slide, in points. A 16:9 slide is 960 wide. PowerPoint does not scale text
-  when a group is resized, so convert again for another width.
-- `--font` is a font the people opening the file have. Without it, the first font named in the SVG is used.
+- The figure fills the slide. If it will sit beside other content, set `--width` to the width it will take there, in
+  points. A 16:9 slide is 960 x 540. PowerPoint does not scale text when a group is resized, so convert again for another
+  width. A width that makes the figure taller than the slide is refused with the largest one that fits.
+- `--font` is a font the people opening the file have. Without it, the first ordinary font named in the SVG is used.
+  Code keeps the monospace font named in the SVG, except that Consolas replaces the ones only a Mac has.
+- A light page colour becomes the slide background and does not travel with a copied group. A dark one does.
+- It writes over a file of the same name. If someone may have edited that file in PowerPoint, choose another name.
 - Exit 4 means nothing was written, because the figure uses a gradient, pattern, image, clip path or text on a path.
-  Replace the named parts with flat shapes in the SVG and convert again. Pass on any `left out` note to the user.
-- Look at the slide next to the PNG before handing it over. Another font can make a label wider than its box.
+  Replace the named parts with flat shapes in the SVG and convert again. Pass on any `left out` or `could not measure here`
+  note to the user.
+- If you can open or render the slide, compare it with the PNG before handing it over. Another font can make a label
+  wider than its box. If you cannot, say the slide was not looked at.
 
 ## Other routes
 

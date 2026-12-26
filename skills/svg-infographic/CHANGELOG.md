@@ -18,7 +18,7 @@ automated checks read the topmost released heading to confirm it matches `metada
 - `scripts/to-pptx.mjs` turns finished SVGs into PowerPoint shapes that can still be edited, one slide per figure. Boxes,
   lines, arrows and text boxes stay separate inside one named group with alt text. `--width` sets the drawn width and
   `--font` the font. If a figure uses something that has no editable counterpart, the script names it, writes nothing,
-  and exits with 4.
+  and exits with 4. A width that does not fit the slide is refused too.
 
 ### Changed
 

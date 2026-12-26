@@ -58,6 +58,27 @@ test("the width sets the text size too", { skip }, () => {
   const half = convert("half", body, "--width", "300");
   assert.match(half.slide, /sz="1000"/); assert.match(convert("small", body, "--width", "150").stdout, /smallest text is 5\.0 pt/);
 });
+test("a width the slide has no room for is refused, with the largest that fits", { skip }, () => {
+  const r = convert("wide", `<text x="40" y="60">a</text>`, "--width", "1000");
+  assert.equal(r.status, 1); assert.equal(r.slide, null); assert.match(r.stderr, /500 pt high.*Use --width 960 or less/);
+  assert.equal(convert("over", `<text x="40" y="60">a</text>`, "--width", "960.4").status, 1);
+});
+test("a light page is only the slide background, a dark one is also copied with the group", { skip }, () => {
+  const page = (hex) => convert(`page${hex}`, `<rect width="600" height="300" fill="#${hex}"/><text x="40" y="60">a</text>`).slide;
+  assert.equal(count(page("F7F7F5"), /val="F7F7F5"/g), 1); assert.equal(count(page("193C5A"), /val="193C5A"/g), 2);
+});
+test("an arrowhead keeps its proportions, and one that cannot be kept is named", { skip }, () => {
+  const marker = `<marker id="l" refX="12" refY="3" markerWidth="12" markerHeight="6" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L12 3L0 6Z"/></marker>`;
+  assert.match(convert("head", `${marker}<path d="M20 20H200" stroke="#000" stroke-width="2.5" marker-end="url(#l)"/>`).slide, /<a:tailEnd type="triangle" w="sm" len="lg"\/>/);
+  assert.match(convert("closed", `<path id="ring" d="M20 20H200V90Z" fill="none" stroke="#000" marker-end="url(#m)"/>`).stdout, /left out <path> #ring: the arrowhead at its end/);
+});
+test("the strokes of an icon are one shape, separate lines are not", { skip }, () => {
+  const r = convert("icon", `<g fill="none" stroke="#2E6DA4"><path d="M10 10h20"/><path d="M20 10v20"/></g><g stroke="#DEE0E2"><path d="M100 50h30"/><path d="M200 50h30"/></g>`);
+  assert.equal(count(r.slide, /name="Icon"/g), 1); assert.equal(count(r.slide, /name="Line"/g), 2);
+});
+test("a font the browser here cannot measure is named", { skip }, () => {
+  assert.match(convert("absent", `<text x="40" y="60">a</text>`, "--font", "No Such Font 7").stdout, /could not measure here: No Such Font 7/);
+});
 test("a long Korean figure keeps every character", { skip }, () => {
   const line = "\uac80\ud1a0\ud55c \ud310\ub9cc \uc6d0\ub798 \ud504\ub85c\uc81d\ud2b8\uc5d0 \ubc18\uc601\ud569\ub2c8\ub2e4", body = Array.from({ length: 700 }, (_, i) => `<text x="10" y="${10 + i * 0.4}" font-size="12">${line} ${i}</text>`).join("");
   const r = convert("long", body); assert.equal(r.status, 0, r.stderr);
@@ -77,7 +98,7 @@ test("a font both systems have replaces a monospace font only one has", () => {
 });
 test("usage errors and the archive itself", () => {
   const run = (...a) => spawnSync(process.execPath, [join(here, "to-pptx.mjs"), ...a], { encoding: "utf8" }).status;
-  assert.equal(run(), 1); assert.equal(run("a.svg", "--width", "wide"), 1); assert.equal(run("a.svg", "--bad"), 1);
+  assert.equal(run(), 1); assert.equal(run("a.svg", "--width", "wide"), 1); assert.equal(run("a.svg", "--bad"), 1); assert.equal(run("no-such.svg"), 1);
   const f = join(dir, "z.zip"); writeFileSync(f, zip([["a.txt", "\uac00\ub098\ub2e4"], ["b/c.txt", "x"]]));
   assert.deepEqual(parts(f), { "a.txt": "\uac00\ub098\ub2e4", "b/c.txt": "x" });
 });

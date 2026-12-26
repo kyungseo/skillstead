@@ -58,11 +58,14 @@ Ask for it: “Use `svg-infographic` to turn this figure into editable PowerPoin
 per figure. Boxes, lines, and text boxes can be edited there, and the whole figure is one group you can copy into your deck.
 
 - Say how wide the figure will be on the slide. PowerPoint does not scale text when you resize a group.
-- Name a font that the readers have, such as Malgun Gothic. Otherwise PowerPoint shows another font and labels may shift.
-- Gradients, patterns, images, clip paths, and text on a path cannot be converted. The script names them and writes
-  nothing until they are replaced with flat shapes. Hand-drawn wobble and other filter effects are left out, with a note.
+- Name a font installed on the computers that will open the file, such as Malgun Gothic. If it is missing there,
+  PowerPoint uses another font, and text width and line positions may change.
+- Gradients, patterns, images, clip paths, and text on a path cannot be converted. The script names them and stops
+  without writing a file. Hand-drawn wobble and some other filter effects are left out, with a note.
+- A light page color becomes the slide background and is not part of the group you copy.
 
-The script behind it is [`scripts/to-pptx.mjs`](./scripts/to-pptx.mjs).
+The script behind it is [`scripts/to-pptx.mjs`](./scripts/to-pptx.mjs). Like PNG export, it needs Node.js 18 or later and a
+Chromium browser. PowerPoint itself is not required.
 
 ### Place a finished figure in a template
 

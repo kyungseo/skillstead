@@ -10,21 +10,31 @@
 // --width is the drawn width in points (a 16:9 slide is 960 wide). PowerPoint does not scale text when a
 // group is resized, so set the final width here. Without it the figure fills the slide.
 //
-// Exit: 0 written · 1 usage · 2 no browser or nothing measured · 4 a figure uses something that has no
-// editable counterpart. In that case nothing is written and every such element is named.
-import { readFileSync, writeFileSync, realpathSync } from "node:fs";
-import path from "node:path";
+// Exit: 0 written · 1 usage, or a width the slide has no room for · 2 no browser or nothing measured ·
+// 4 a figure uses something that has no editable counterpart. Only 0 writes a file; 4 names every such element.
+import { existsSync, writeFileSync, realpathSync } from "node:fs";
 import { deflateRawSync } from "node:zlib";
 import { fileURLToPath } from "node:url";
-import { resolveBrowser, parseViewBox } from "./render.mjs";
+import { resolveBrowser } from "./render.mjs";
 import { runInFigure } from "./check-figure.mjs";
 import { preflight } from "./preflight-lib.mjs";
 
 const SLIDE = { w: 960, h: 540, margin: 24 };
+const GENERIC = /^(sans-serif|serif|system-ui|ui-\S+|-apple-system|blinkmacsystemfont|cursive|fantasy|inherit|)$/i;
+const isMono = (stack) => /mono|consolas|menlo|courier/i.test(stack);
 
-// Runs inside the page. Everything it returns is in viewBox units. font is the one the slide will use, if it was named.
+// The font a run gets on the slide.
+export function fontFor(stack, { font, faces = [] } = {}) {
+  const names = stack.split(",").map((s) => s.replace(/["']/g, "").trim());
+  // The monospace fonts of one system are missing on the other. Consolas comes with Office on both.
+  if (isMono(stack)) return names.find((s) => !GENERIC.test(s) && !/^(monospace|menlo|monaco|sf ?mono.*|courier)$/i.test(s) && !faces.includes(s)) ?? "Consolas";
+  return font ?? names.find((s) => !GENERIC.test(s) && !faces.includes(s)) ?? "Pretendard";
+}
+
+// Runs inside the page. Everything it returns is in viewBox units.
 function read(font) {
-  const svg = document.querySelector("svg"), stop = [], lost = [], items = [];
+  const svg = document.querySelector("svg"), stop = [], lost = [], absent = new Set(), items = [];
+  const faces = [...document.styleSheets].flatMap((s) => [...s.cssRules]).filter((r) => r instanceof CSSFontFaceRule).map((r) => r.style.getPropertyValue("font-family").replace(/["']/g, "").trim());
   const say = (e) => `<${e.tagName}>${e.id ? ` #${e.id}` : ""}${e.textContent.trim() ? ` "${e.textContent.trim().replace(/\s+/g, " ").slice(0, 30)}"` : ""}`;
   const byRef = (s) => { const m = /#([^"')]+)/.exec(s ?? ""); return m && document.getElementById(decodeURIComponent(m[1])); };
   // <use> has no elements of its own to read, so it is replaced by what it shows.
@@ -96,15 +106,15 @@ function read(font) {
     }
     return out;
   };
-  // What an arrow head looks like, how wide it is, and how far it reaches past the end of its line.
+  // What an arrow head looks like, how long and wide it is, and how far it reaches past the end of its line.
   const head = (e, ref, sw, start) => {
     const m = byRef(ref); if (!m) return null;
     const g = document.createElementNS(svg.namespaceURI, "g"); g.append(...m.cloneNode(true).childNodes); svg.append(g);
     const b = g.getBBox(), first = g.querySelector("path,polygon,polyline,circle,ellipse,rect,line"), open = first && getComputedStyle(first).fill === "none", round = first && /circle|ellipse/.test(first.tagName);
-    g.remove(); if (!first || !b.width) return null;
+    g.remove(); if (!first || !b.width || !b.height) return null;
     const vb = m.viewBox.baseVal, k = (m.markerUnits.baseVal === 2 ? sw : 1) * (vb && vb.width ? Math.min(m.markerWidth.baseVal.value / vb.width, m.markerHeight.baseVal.value / vb.height) : 1);
     const at = m.refX.baseVal.value, flip = start && m.getAttribute("orient") !== "auto-start-reverse";
-    return { type: round ? "oval" : open ? "arrow" : "triangle", size: b.width * k, past: round ? 0 : (flip ? at - b.x : b.x + b.width - at) * k };
+    return { type: round ? "oval" : open ? "arrow" : "triangle", long: b.width * k, wide: b.height * k, past: round ? 0 : (flip ? at - b.x : b.x + b.width - at) * k };
   };
   const shadowOf = (c) => {
     const f = /^url/.test(c.filter) ? byRef(c.filter) : null, num = (e, k, v = 0) => { const x = parseFloat(e?.getAttribute(k)); return Number.isFinite(x) ? x : v; };
@@ -117,6 +127,16 @@ function read(font) {
     }
     const m = /^drop-shadow\((.+\)) ([-\d.]+)px ([-\d.]+)px ([-\d.]+)px\)$/.exec(c.filter);
     return m ? { dx: +m[2], dy: +m[3], blur: +m[4], color: color(m[1], 1), under: [] } : null;
+  };
+  // Ascent and descent of the font the slide will use. Office on a Mac keeps these two fonts to itself, so a browser there cannot measure them.
+  const OFFICE = { "malgun gothic": [1.0884, 0.2417], consolas: [0.9199, 0.251] };
+  const metrics = (family, c) => {
+    pen.font = `${c.fontStyle} ${c.fontWeight} 100px ${family}`; const f = pen.measureText("H"); return [f.fontBoundingBoxAscent / 100, f.fontBoundingBoxDescent / 100];
+  };
+  const faceBox = (face, c) => {
+    const name = `"${face.replace(/["\\]/g, "")}"`, width = (spare) => { pen.font = `100px ${name}, ${spare}`; return pen.measureText("mil10W").width; };
+    if (width("monospace") === width("serif")) return metrics(name, c);
+    absent.add(face); return OFFICE[face.toLowerCase()] ?? metrics(c.fontFamily, c);
   };
   let group = 0;
   const shape = (e, c, alpha, shadow, parent) => {
@@ -142,10 +162,13 @@ function read(font) {
     if (!fill && !stroke) return;
     if (c.markerMid !== "none") lost.push(`${say(e)}: marks along the middle of the line`);
     P = P.map(([o, ...v]) => [o, ...v.flatMap((_, i) => (i % 2 ? [] : [m.a * v[i] + m.c * v[i + 1] + m.e, m.b * v[i] + m.d * v[i + 1] + m.f]))]);
-    const ends = stroke && !P.some((p) => p[0] === "Z") ? [c.markerStart, c.markerEnd].map((r, i) => (r === "none" ? null : head(e, r, sw, !i))) : [null, null];
+    const closed = P.some((p) => p[0] === "Z"), ends = [c.markerStart, c.markerEnd].map((r, i) => {
+      if (r === "none") return null;
+      const h = stroke && !closed ? head(e, r, sw, !i) : null; if (!h) lost.push(`${say(e)}: the arrowhead at its ${i ? "end" : "start"}`); return h;
+    });
     ends.forEach((h, i) => { // the tip of a PowerPoint head sits on the end of the line, so the line is moved to where the tip was
       if (!h) return;
-      h.size *= scale; const p = i ? P.at(-1) : P[0], q = i ? (p.length > 3 ? p.slice(3, 5) : P.at(-2).slice(-2)) : P[1].slice(1, 3), t = p.slice(-2), len = Math.hypot(t[0] - q[0], t[1] - q[1]), go = Math.max(h.past * scale, 1 - len);
+      h.long *= scale; h.wide *= scale; const p = i ? P.at(-1) : P[0], q = i ? (p.length > 3 ? p.slice(3, 5) : P.at(-2).slice(-2)) : P[1].slice(1, 3), t = p.slice(-2), len = Math.hypot(t[0] - q[0], t[1] - q[1]), go = Math.max(h.past * scale, 1 - len);
       if (len > 0.01) { p[p.length - 2] += (t[0] - q[0]) / len * go; p[p.length - 1] += (t[1] - q[1]) / len * go; }
     });
     const xs = P.flatMap((p) => p.slice(1).filter((_, i) => !(i % 2))), ys = P.flatMap((p) => p.slice(1).filter((_, i) => i % 2)), b = [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
@@ -171,9 +194,8 @@ function read(font) {
     for (const { n, s } of parts) {
       const e = n.parentElement, c = getComputedStyle(e), size = parseFloat(c.fontSize), hidden = c.visibility !== "visible" || c.display === "none";
       let a = alpha; for (let p = e; p !== t; p = p.parentElement) a *= getComputedStyle(p).opacity;
-      const box = (family) => { pen.font = `${c.fontStyle} ${c.fontWeight} 100px ${family}`; const f = pen.measureText("H"); return [f.fontBoundingBoxAscent / 100, f.fontBoundingBoxDescent / 100]; };
-      const [a0, d0] = box(c.fontFamily), up = a0 / (a0 + d0), [a1, d1] = font && !/mono/i.test(c.fontFamily) ? box(`"${font.replace(/["\\]/g, "")}", ${c.fontFamily}`) : [a0, d0];
-      const look = { fill: hidden ? null : paint(e, c.fill, a * c.fillOpacity), size, bold: +c.fontWeight >= 600, italic: c.fontStyle !== "normal", under: /underline/.test(c.textDecorationLine), strike: /line-through/.test(c.textDecorationLine), gap: parseFloat(c.letterSpacing) || 0, family: c.fontFamily };
+      const [a0, d0] = metrics(c.fontFamily, c), up = a0 / (a0 + d0), face = fontFor(c.fontFamily, { font, faces }), [a1, d1] = s ? faceBox(face, c) : [a0, d0];
+      const look = { fill: hidden ? null : paint(e, c.fill, a * c.fillOpacity), size, bold: +c.fontWeight >= 600, italic: c.fontStyle !== "normal", under: /underline/.test(c.textDecorationLine), strike: /line-through/.test(c.textDecorationLine), gap: parseFloat(c.letterSpacing) || 0, face, mono: isMono(c.fontFamily) };
       const halo = c.stroke !== "none" && parseFloat(c.strokeWidth) >= 1.5 ? paint(e, c.stroke, a * c.strokeOpacity) : null;
       for (const ch of s) {
         const x = t.getExtentOfChar(i); i += ch.length;
@@ -212,10 +234,10 @@ function read(font) {
   };
   for (const e of [...svg.children]) walk(e, +getComputedStyle(svg).opacity, null, 0);
   const own = (k) => [...svg.children].find((e) => e.tagName === k)?.textContent.trim().replace(/\s+/g, " ") ?? "";
-  const faces = [...document.styleSheets].flatMap((s) => [...s.cssRules]).filter((r) => r instanceof CSSFontFaceRule).map((r) => r.style.getPropertyValue("font-family").replace(/["']/g, "").trim());
   const v = svg.viewBox.baseVal;
-  return { vb: { x: v.x, y: v.y, w: v.width, h: v.height }, title: own("title"), desc: own("desc"), items, stop: [...new Set(stop)], lost: [...new Set(lost)], faces };
+  return { vb: { x: v?.x, y: v?.y, w: v?.width, h: v?.height }, title: own("title"), desc: own("desc"), items, stop: [...new Set(stop)], lost: [...new Set(lost)], absent: [...absent] };
 }
+const PAGE = `(font) => { const GENERIC = ${GENERIC}, isMono = ${isMono}; ${fontFor} return (${read})(font); }`;
 
 // ---------------------------------------------------------------- DrawingML
 const E = (v) => Math.round(v * 12700); // points to EMU
@@ -223,43 +245,35 @@ const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">"
 const solid = (c) => (c ? `<a:solidFill><a:srgbClr val="${c.hex}">${c.a < 1 ? `<a:alpha val="${Math.round(c.a * 100000)}"/>` : ""}</a:srgbClr></a:solidFill>` : "<a:noFill/>");
 const DASHES = { sysDot: [1, 1], sysDash: [3, 1], dash: [4, 3], lgDash: [8, 3] };
 const dashName = (d, sw) => { const [on, off = on] = d.map((v) => v / sw); return Object.entries(DASHES).sort(([, a], [, b]) => Math.abs(a[0] - on) + Math.abs(a[1] - off) - Math.abs(b[0] - on) - Math.abs(b[1] - off))[0][0]; };
-const headTag = (tag, h, sw) => { if (!h) return ""; const s = h.size / sw < 2.5 ? "sm" : h.size / sw < 4.5 ? "med" : "lg"; return `<a:${tag} type="${h.type}" w="${s}" len="${s}"/>`; };
+// PowerPoint draws a head 2, 3 or 5 times as large as the line. A head about as long as it is wide gets one size for both.
+const headTag = (tag, h, sw) => { if (!h) return ""; const even = Math.max(h.long / h.wide, h.wide / h.long) < 1.6 && Math.sqrt(h.long * h.wide), s = (v) => ((even || v) / sw < 2.5 ? "sm" : (even || v) / sw < 4 ? "med" : "lg"); return `<a:${tag} type="${h.type}" w="${s(h.wide)}" len="${s(h.long)}"/>`; };
 const line = (s, k) => (s.stroke ? `<a:ln w="${E(s.sw * k)}"${s.round ? ' cap="rnd"' : ""}>${solid(s.stroke)}<a:prstDash val="${s.dash ? dashName(s.dash, s.sw) : "solid"}"/>${s.join === "miter" ? '<a:miter lim="800000"/>' : "<a:round/>"}${headTag("headEnd", s.ends[0], s.sw)}${headTag("tailEnd", s.ends[1], s.sw)}</a:ln>` : "<a:ln><a:noFill/></a:ln>");
 const shadowTag = (s, k) => (s ? `<a:effectLst><a:outerShdw blurRad="${E(2 * s.blur * k)}" dist="${E(Math.hypot(s.dx, s.dy) * k)}" dir="${Math.round(((Math.atan2(s.dy, s.dx) * 180 / Math.PI + 360) % 360) * 60000)}" algn="ctr" rotWithShape="0"><a:srgbClr val="${s.color.hex}"><a:alpha val="${Math.round(s.color.a * 100000)}"/></a:srgbClr></a:outerShdw></a:effectLst>` : "");
-const GENERIC = /^(sans-serif|serif|system-ui|ui-\S+|-apple-system|blinkmacsystemfont|cursive|fantasy|inherit|)$/i;
-
-const isMono = (stack) => /mono|consolas|menlo|courier/i.test(stack);
-export function fontFor(stack, { font, faces = [] } = {}) {
-  const names = stack.split(",").map((s) => s.replace(/["']/g, "").trim());
-  // The monospace fonts of one system are missing on the other. Consolas comes with Office on both.
-  if (isMono(stack)) return names.find((s) => !GENERIC.test(s) && !/^(monospace|menlo|monaco|sf ?mono.*|courier)$/i.test(s) && !faces.includes(s)) ?? "Consolas";
-  return font ?? names.find((s) => !GENERIC.test(s) && !faces.includes(s)) ?? "Pretendard";
-}
-
-// An icon drawn with several strokes becomes one shape.
+// An icon drawn with several strokes becomes one shape. Strokes that together are larger than an icon stay apart.
 function joinIcons(items) {
-  const small = (i) => i.kind === "shape" && i.group && !i.fill && !i.ends.some(Boolean) && !i.dash && i.b[2] - i.b[0] <= 64 && i.b[3] - i.b[1] <= 64, out = [];
+  const line = (i) => i.kind === "shape" && i.group && !i.fill && !i.ends.some(Boolean) && !i.dash, look = (i) => JSON.stringify([i.group, i.sw, i.stroke, i.round, i.join]), out = [];
   for (const i of items) {
-    const p = out.at(-1);
-    if (p && small(i) && small(p) && p.group === i.group && p.sw === i.sw && p.stroke.hex === i.stroke.hex && p.stroke.a === i.stroke.a) { p.P = [...p.P, ...i.P]; p.form = "path"; p.icon = true; p.b = [Math.min(p.b[0], i.b[0]), Math.min(p.b[1], i.b[1]), Math.max(p.b[2], i.b[2]), Math.max(p.b[3], i.b[3])]; } else out.push({ ...i });
+    const p = out.at(-1), b = p && line(p) && line(i) && look(p) === look(i) && [Math.min(p.b[0], i.b[0]), Math.min(p.b[1], i.b[1]), Math.max(p.b[2], i.b[2]), Math.max(p.b[3], i.b[3])];
+    if (b && b[2] - b[0] <= 64 && b[3] - b[1] <= 64) Object.assign(p, { P: [...p.P, ...i.P], form: "path", icon: true, b }); else out.push({ ...i });
   }
   return out;
 }
 
-export function figureXml(fig, { width, font } = {}) {
+export function figureXml(fig, width) {
   const vb = fig.vb, k = width / vb.w, fonts = new Set(), W = vb.w * k, H = vb.h * k, ox = (SLIDE.w - W) / 2, oy = Math.max(0, (SLIDE.h - H) / 2);
   const X = (x) => E(ox + (x - vb.x) * k), Y = (y) => E(oy + (y - vb.y) * k);
   let id = 2, items = joinIcons(fig.items), page = null, smallest = Infinity;
-  const pick = (stack) => fontFor(stack, { font, faces: fig.faces }), main = pick(items.flatMap((i) => i.lines ?? []).flatMap((l) => l.runs).find((r) => !isMono(r.family))?.family ?? "");
+  const main = items.flatMap((i) => i.lines ?? []).flatMap((l) => l.runs).find((r) => !r.mono)?.face;
   // A rectangle behind the whole figure is the page color. It becomes the slide background, so it is not in the way later.
+  // A dark one also stays in the group. Without it, light text would disappear in a deck with white slides.
   const b0 = items[0]?.b;
-  if (items[0]?.form === "rect" && items[0].fill?.a === 1 && b0[2] - b0[0] > vb.w * 0.97 && b0[3] - b0[1] > vb.h * 0.97) { page = items[0].fill; items = items.slice(1); }
+  if (items[0]?.form === "rect" && items[0].fill?.a === 1 && b0[2] - b0[0] > vb.w * 0.97 && b0[3] - b0[1] > vb.h * 0.97) { page = items[0].fill; if (page.hex.match(/../g).every((x) => parseInt(x, 16) > 200)) items = items.slice(1); }
   const name = (s) => `<p:cNvPr id="${++id}" name="${esc(s)}"/>`;
   const body = items.map((i) => {
     if (i.kind === "text") {
       const runs = (L) => L.runs.map((r) => {
-        const sz = Math.round(r.size * i.scale * k * 100), face = pick(r.family), east = isMono(r.family) ? main : face; fonts.add(face); smallest = Math.min(smallest, sz / 100);
-        return `<a:r><a:rPr lang="${/[\u1100-\u11ff\u3130-\u318f\uac00-\ud7a3]/.test(r.s) ? "ko-KR" : "en-US"}" sz="${Math.max(100, sz)}" b="${+r.bold}"${r.italic ? ' i="1"' : ""}${r.under ? ' u="sng"' : ""}${r.strike ? ' strike="sngStrike"' : ""}${r.gap ? ` spc="${Math.round(r.gap * i.scale * k * 100)}"` : ""} dirty="0">${solid(r.fill)}<a:latin typeface="${esc(face)}"/><a:ea typeface="${esc(east)}"/><a:cs typeface="${esc(face)}"/></a:rPr><a:t>${esc(r.s)}</a:t></a:r>`;
+        const sz = Math.round(r.size * i.scale * k * 100), face = r.face, east = r.mono && main ? main : face; fonts.add(face); smallest = Math.min(smallest, sz / 100);
+        return `<a:r><a:rPr lang="${/[\u1100-\u11ff\u3130-\u318f\uac00-\ud7a3]/.test(r.s) ? "ko-KR" : "en-US"}" sz="${Math.min(400000, Math.max(100, sz))}" b="${+r.bold}"${r.italic ? ' i="1"' : ""}${r.under ? ' u="sng"' : ""}${r.strike ? ' strike="sngStrike"' : ""}${r.gap ? ` spc="${Math.round(r.gap * i.scale * k * 100)}"` : ""} dirty="0">${solid(r.fill)}<a:latin typeface="${esc(face)}"/><a:ea typeface="${esc(east)}"/><a:cs typeface="${esc(face)}"/></a:rPr><a:t>${esc(r.s)}</a:t></a:r>`;
       }).join("");
       const align = { start: "l", middle: "ctr", end: "r" }[i.anchor], said = i.lines[0].runs.map((r) => r.s).join("").slice(0, 40), turn = Math.abs(i.turn) > 0.1 ? ` rot="${Math.round(((i.turn + 360) % 360) * 60000)}"` : "";
       const paras = i.lines.map((L) => `<a:p><a:pPr algn="${align}"><a:lnSpc><a:spcPct val="${Math.round(L.full * 100000)}"/></a:lnSpc><a:spcBef><a:spcPts val="0"/></a:spcBef></a:pPr>${runs(L)}</a:p>`).join("");
@@ -304,7 +318,7 @@ export function deck(slides, font) {
   const rels = (L) => `${X}<Relationships xmlns="${O}/package/2006/relationships">${L.map(([type, target], i) => `<Relationship Id="rId${i + 1}" Type="${R}/${type}" Target="${target}"/>`).join("")}</Relationships>`;
   const tree = (s) => `<p:spTree><p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr><p:grpSpPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="0" cy="0"/><a:chOff x="0" y="0"/><a:chExt cx="0" cy="0"/></a:xfrm></p:grpSpPr>${s}</p:spTree>`;
   const type = "application/vnd.openxmlformats-officedocument", ph = '<a:schemeClr val="phClr"/>', fill = `<a:solidFill>${ph}</a:solidFill>`, ln = (w) => `<a:ln w="${w}">${fill}</a:ln>`, face = `<a:latin typeface="${esc(font)}"/><a:ea typeface="${esc(font)}"/><a:cs typeface=""/>`;
-  const colors = { dk1: "252B35", lt1: "FFFFFF", dk2: "193C5A", lt2: "F3F5F7", accent1: "2E6DA4", accent2: "5B7186", accent3: "3F8F72", accent4: "B08434", accent5: "B45A50", accent6: "5B54A8", hlink: "2E6DA4", folHlink: "5B54A8" };
+  const colors = { dk1: "252B35", lt1: "FFFFFF", dk2: "193C5A", lt2: "F0F2F5", accent1: "2E6DA4", accent2: "329568", accent3: "AD7227", accent4: "BB625D", accent5: "8272BF", accent6: "5B7186", hlink: "2E6DA4", folHlink: "8272BF" };
   return zip([
     ["[Content_Types].xml", `${X}<Types xmlns="${O}/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/ppt/presentation.xml" ContentType="${type}.presentationml.presentation.main+xml"/><Override PartName="/ppt/slideMasters/slideMaster1.xml" ContentType="${type}.presentationml.slideMaster+xml"/><Override PartName="/ppt/slideLayouts/slideLayout1.xml" ContentType="${type}.presentationml.slideLayout+xml"/><Override PartName="/ppt/theme/theme1.xml" ContentType="${type}.theme+xml"/>${slides.map((_, i) => `<Override PartName="/ppt/slides/slide${i + 1}.xml" ContentType="${type}.presentationml.slide+xml"/>`).join("")}</Types>`],
     ["_rels/.rels", rels([["officeDocument", "ppt/presentation.xml"]])],
@@ -326,21 +340,24 @@ async function main(argv) {
   const opt = {}, files = [];
   for (let i = 0; i < argv.length; i++) { const m = /^--(out|width|font)$/.exec(argv[i]); if (m) opt[m[1]] = argv[++i]; else files.push(argv[i]); }
   const want = opt.width === undefined ? null : Number(opt.width);
-  if (!files.length || files.some((f) => f.startsWith("--")) || Object.values(opt).includes(undefined) || (want !== null && !(want >= 40 && want <= 4000))) { console.error('usage: node to-pptx.mjs figure.svg [more.svg ...] [--out figures.pptx] [--width <points, 40-4000>] [--font "<name>"]'); return 1; }
+  if (!files.length || files.some((f) => f.startsWith("--")) || Object.values(opt).includes(undefined) || (want !== null && !(want > 0))) { console.error('usage: node to-pptx.mjs figure.svg [more.svg ...] [--out figures.pptx] [--width <points>] [--font "<name>"]'); return 1; }
+  const gone = files.filter((f) => !existsSync(f)); if (gone.length) { console.error(`to-pptx: no such file: ${gone.join(", ")}`); return 1; }
   const browser = resolveBrowser();
   if (!browser) { console.error("to-pptx: no Chromium-based browser found"); return 2; }
-  const slides = [], fonts = new Set(); let stopped = false;
+  const slides = [], fonts = new Set(), absent = new Set(); let stopped = false, tooLarge = false;
   for (const f of files) {
-    const fig = parseViewBox(readFileSync(f, "utf8")) && await runInFigure(f, browser.path, read, opt.font);
-    if (!fig) { console.error(`to-pptx: ${f} could not be measured`); return 2; }
-    const vb = fig.vb, fit = Math.min((SLIDE.w - 2 * SLIDE.margin) / vb.w, (SLIDE.h - 2 * SLIDE.margin) / vb.h) * vb.w;
+    const fig = await runInFigure(f, browser.path, PAGE, opt.font), vb = fig?.vb;
+    if (!(vb?.w > 0 && vb.h > 0)) { console.error(`to-pptx: ${f} could not be measured. The root <svg> needs a viewBox`); return 2; }
+    const fit = (gap) => Math.min(SLIDE.w - 2 * gap, (SLIDE.h - 2 * gap) / vb.h * vb.w);
     for (const s of fig.stop) { stopped = true; console.error(`  CANNOT CONVERT ${f}: ${s}`); }
-    if (stopped) continue;
-    const s = figureXml(fig, { width: want ?? fit, font: opt.font }); slides.push(s); s.fonts.forEach((x) => fonts.add(x));
+    if (want > fit(0) + 0.01) { tooLarge = true; console.error(`  TOO LARGE ${f}: ${want} pt wide is ${Math.round(want / vb.w * vb.h)} pt high, and a slide is ${SLIDE.w} x ${SLIDE.h}. Use --width ${Math.floor(fit(0))} or less`); }
+    if (stopped || tooLarge) continue;
+    const s = figureXml(fig, want ?? fit(SLIDE.margin)); slides.push(s); s.fonts.forEach((x) => fonts.add(x)); fig.absent.forEach((x) => absent.add(x));
     for (const l of fig.lost) console.log(`  note ${f}: left out ${l}`);
     if (s.smallest < 9) console.log(`  note ${f}: the smallest text is ${s.smallest.toFixed(1)} pt at this width`);
   }
-  if (stopped) { console.error("to-pptx: nothing was written"); return 4; }
+  if (stopped || tooLarge) { console.error("to-pptx: nothing was written"); return stopped ? 4 : 1; }
+  if (absent.size) console.log(`  note could not measure here: ${[...absent].join(", ")}. Text may come out wider or narrower than in the figure`);
   const out = opt.out ?? (files.length === 1 ? files[0].replace(/\.svg$/i, "") + ".pptx" : "figures.pptx");
   writeFileSync(out, deck(slides, opt.font ?? [...fonts][0] ?? "Pretendard"));
   console.log(`to-pptx: wrote ${out}, ${slides.length} slide(s). Fonts used: ${[...fonts].join(", ") || "none"}. A computer without them will show another font.`);
