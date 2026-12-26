@@ -18,8 +18,9 @@ outline and text in the same hue. In a document that already has figures, new on
 To update, replace the complete `skills/svg-infographic/` folder. Existing SVG files are not changed.
 
 The converter was checked on macOS with more than 200 figures: every character was present in the slides, the files
-passed an Office Open XML schema check, and the slides were compared with the original figures in LibreOffice. Opening and
-editing the files in Microsoft PowerPoint has not been checked, and the converter has not been run on Windows.
+passed an Office Open XML schema check, and the slides were compared with the original figures in LibreOffice. In Microsoft
+PowerPoint for Mac, a four-slide file was opened, edited, copied to another slide, saved and reopened without problems.
+The converter has not been run on Windows, and the files have not been opened in PowerPoint there.
 
 ### 한국어
 
@@ -39,8 +40,9 @@ editing the files in Microsoft PowerPoint has not been checked, and the converte
 업데이트하려면 `skills/svg-infographic/` 폴더 전체를 교체하세요. 이미 만든 SVG 파일은 바뀌지 않습니다.
 
 변환은 macOS에서 그림 200장 이상으로 확인했습니다. 글자가 모두 슬라이드에 들어 있었고, 파일은 Office Open XML 형식
-검사를 통과했으며, LibreOffice에서 원래 그림과 비교했습니다. Microsoft PowerPoint에서 열고 고치는 것은 아직 확인하지
-않았고, 변환기를 Windows에서 실행해 보지도 않았습니다.
+검사를 통과했으며, LibreOffice에서 원래 그림과 비교했습니다. Mac용 Microsoft PowerPoint에서는 슬라이드 네 장짜리 파일을
+열어 글자를 고치고, 그림을 다른 슬라이드에 복사하고, 저장한 뒤 다시 열어 문제가 없음을 확인했습니다. Windows에서는
+변환기를 실행하거나 PowerPoint로 파일을 열어 보지 않았습니다.
 
 - [Package / 패키지](https://github.com/kyungseo/skillstead/tree/svg-infographic/v0.14.0/skills/svg-infographic)
 - [Changelog / 변경 기록](https://github.com/kyungseo/skillstead/blob/svg-infographic/v0.14.0/skills/svg-infographic/CHANGELOG.md)
