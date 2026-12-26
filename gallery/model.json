@@ -2,7 +2,7 @@
  "schemaVersion": 2,
  "generatedBy": "skillstead_validate gallery",
  "note": "Generated view. Every field is owned by the manifest, locale catalog, an input payload, a receipt or an artifact — this file is authority for none of them. `verified` attaches to the SVG only; PNGs are a present/digest inventory.",
- "runtimeSurfaceDigest": "sha256:7ac59f1a5922ac420f0e1db1b9169fc6e37f265420fb2f4fe2b3ec1f3bb0a90b",
+ "runtimeSurfaceDigest": "sha256:b7316132dc83f1d78ebd459b2666ac84f9f30b51fd29b70af601103328348ec6",
  "tokens": "gallery/tokens.json",
  "presentation": {
   "source": "gallery/locale.json",
@@ -323,7 +323,7 @@
      },
      "png": {
       "path": "examples/svg-infographic/typepacks/approval-gate/approval-gate.ko.png",
-      "digest": "sha256:4a61411efc0e8a4e38785979b7bc52cdbd0753b54bea4400920b9ce2e9e64b49",
+      "digest": "sha256:0c6f6b3e1cb7d72a5b693ae3b567821098ea1bdec8e52a2fecac4a67c3234690",
       "verified": null,
       "note": "render of the verified SVG; not itself re-verified"
      }
@@ -359,7 +359,7 @@
      },
      "png": {
       "path": "examples/svg-infographic/typepacks/approval-gate/approval-gate.en.png",
-      "digest": "sha256:7cc4248313a191a651ddc45b275ceef3f1cf684f8f3ff8a4cd637fb00c965cfb",
+      "digest": "sha256:2f0fa6ce75ae77e1be2b16c9211898a72e2d9d1fe910bb827e2df665add2a302",
       "verified": null,
       "note": "render of the verified SVG; not itself re-verified"
      }
@@ -461,7 +461,7 @@
      },
      "png": {
       "path": "examples/svg-infographic/typepacks/before-after/before-after.ko.png",
-      "digest": "sha256:528e56253c7d85391d190ad03440fd35879ac1d45c04b9db0c6e28a1e602c310",
+      "digest": "sha256:ba1973f9b38939ce1b10283a412bb05c6575fd0b768aa1ff077d4505da29633c",
       "verified": null,
       "note": "render of the verified SVG; not itself re-verified"
      }
@@ -495,7 +495,7 @@
      },
      "png": {
       "path": "examples/svg-infographic/typepacks/before-after/before-after.en.png",
-      "digest": "sha256:62ff72cb2d9762b2323a05f283914001c8f6188682533480d45af60f20e9cd88",
+      "digest": "sha256:c09d69f099d1eb4ff2ca4cc925c619f60e136b75a335a42179280879774972aa",
       "verified": null,
       "note": "render of the verified SVG; not itself re-verified"
      }
@@ -776,7 +776,7 @@
      },
      "png": {
       "path": "examples/svg-infographic/typepacks/decision-matrix/decision-matrix.ko.png",
-      "digest": "sha256:8027994556216b8a4b469ff9acbd8f910a761fb4712dcda5d2de9d9fce6e126d",
+      "digest": "sha256:6ac1757ac9b5e9e889a6d49793c8b62dd36a1014df857466a6bfac51d21424db",
       "verified": null,
       "note": "render of the verified SVG; not itself re-verified"
      }
@@ -812,7 +812,7 @@
      },
      "png": {
       "path": "examples/svg-infographic/typepacks/decision-matrix/decision-matrix.en.png",
-      "digest": "sha256:e56448f49b399c31f312a777a1529dc195e40c70cd286ea218a235b190102908",
+      "digest": "sha256:3b1c0d0891e084d50cc6bd131da8607df522d08ba4260b28734637ea420abb79",
       "verified": null,
       "note": "render of the verified SVG; not itself re-verified"
      }
@@ -960,7 +960,7 @@
      },
      "png": {
       "path": "examples/svg-infographic/typepacks/layer-stack/layer-stack.ko.png",
-      "digest": "sha256:84099708c2a76f45970f3eb6e70779676d64797ab3a1a351611fe63954b9b829",
+      "digest": "sha256:1c53dbfbda13a7969d2eade56e24415a21b386e3e10d8e05c9e5663ab78012b0",
       "verified": null,
       "note": "render of the verified SVG; not itself re-verified"
      }
@@ -1004,7 +1004,7 @@
      },
      "png": {
       "path": "examples/svg-infographic/typepacks/layer-stack/layer-stack.en.png",
-      "digest": "sha256:be075cebee58a134b114cfe1516fe04d4a0c4d783b241272384a2f7203570a08",
+      "digest": "sha256:adeea567b0e66d730714a7ef9e0e1933640e15f3198d677e17f0b1da4a27b93f",
       "verified": null,
       "note": "render of the verified SVG; not itself re-verified"
      }
@@ -1106,7 +1106,7 @@
      },
      "png": {
       "path": "examples/svg-infographic/typepacks/nested-scope/nested-scope.ko.png",
-      "digest": "sha256:26f31cbf8f198bef1d2e98b87da060024953a28f0ce9aa8ff0b17ac8a7c91c9d",
+      "digest": "sha256:ba72688cc042485e37f25b8bb1ef8af1b69dcb2bde42f1b4e1b90b15db00657c",
       "verified": null,
       "note": "render of the verified SVG; not itself re-verified"
      }
@@ -1141,7 +1141,7 @@
      },
      "png": {
       "path": "examples/svg-infographic/typepacks/nested-scope/nested-scope.en.png",
-      "digest": "sha256:6c1eacdbb8622405efbbad3f3df4c3234495801f29d8ce14783e69576a286076",
+      "digest": "sha256:e4094d31a06c28e0f607190917cb2fb8cbc20388e267ac1dd421016a50ea2eb9",
       "verified": null,
       "note": "render of the verified SVG; not itself re-verified"
      }
@@ -1269,7 +1269,7 @@
      },
      "png": {
       "path": "examples/svg-infographic/typepacks/process-flow/process-flow.ko.png",
-      "digest": "sha256:e23f8c583f482b86946e177ecef8818d6a126a643b691cfbaf34b635be2eb8ae",
+      "digest": "sha256:b3d9cf87f960dc530aae79ffa597c770e5e8770b7e4a2dc2e49b73bd09b6dbaa",
       "verified": null,
       "note": "render of the verified SVG; not itself re-verified"
      }
@@ -1305,7 +1305,7 @@
      },
      "png": {
       "path": "examples/svg-infographic/typepacks/process-flow/process-flow.en.png",
-      "digest": "sha256:59f6fdce18ea8eb42068a8dd877a23e97965067f18248ccf924d57b3bed90871",
+      "digest": "sha256:66848c087b8757d1d4ea882e19c44c55ed8b17f436e77371eaf97685ab79b9c5",
       "verified": null,
       "note": "render of the verified SVG; not itself re-verified"
      }
@@ -1450,7 +1450,7 @@
      },
      "png": {
       "path": "examples/svg-infographic/typepacks/roadmap-timeline/roadmap-timeline.ko.png",
-      "digest": "sha256:d0487c41a418f011ee6ad72ca87bc8f300918ce4ae7f67aca4bc960a18837e4c",
+      "digest": "sha256:b4313b002afc237ca3d1f00b882af6954456d573d5cb537c727fa772cf1bda06",
       "verified": null,
       "note": "render of the verified SVG; not itself re-verified"
      }
@@ -1486,7 +1486,7 @@
      },
      "png": {
       "path": "examples/svg-infographic/typepacks/roadmap-timeline/roadmap-timeline.en.png",
-      "digest": "sha256:5d56d66234881e0a4f37b0fbe2bc3f77da79f270b64686eed7d932f11d4d94b0",
+      "digest": "sha256:dc6d08130f92172498b16b4b8eb8ad36151171810f9fd568781d8a3438233d3f",
       "verified": null,
       "note": "render of the verified SVG; not itself re-verified"
      }
