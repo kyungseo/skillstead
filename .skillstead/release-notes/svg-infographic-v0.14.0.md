@@ -1,0 +1,47 @@
+> **Latest** refers to the most recently published individual skill release, not a catalog version.
+
+## svg-infographic 0.14.0 — Figures You Can Edit in PowerPoint
+
+A figure pasted into a deck as a picture cannot be corrected there. Now you can ask for the same figure as PowerPoint
+shapes. You get a `.pptx` with one slide per figure, where the boxes, lines, arrows and text boxes can be edited. The
+whole figure is one group, so you can copy it into your own deck.
+
+- Say how wide the figure will be on the slide. PowerPoint does not scale text when you resize a group.
+- Name a font that the readers have, such as Malgun Gothic.
+- Gradients, patterns, images, clip paths and text on a path cannot be converted. The script names them and writes nothing
+  until they are replaced. Filter effects such as the hand-drawn wobble are left out, with a note.
+
+New figures also use quieter colours. Only the parts that carry the point are tinted, and a tinted box no longer has an
+outline and text in the same hue. In a document that already has figures, new ones follow their colours and text sizes.
+
+To update, replace the complete `skills/svg-infographic/` folder. Existing SVG files are not changed.
+
+The converter was checked on macOS with more than 200 figures: every character was present in the slides, the files
+passed an Office Open XML schema check, and the slides were compared with the original figures in LibreOffice. It has not
+been run on Windows for this release.
+
+### 한국어
+
+슬라이드에 그림을 이미지로 넣으면 거기서는 고칠 수 없습니다. 이제 같은 그림을 PowerPoint 도형으로 달라고 요청할 수
+있습니다. 그림마다 슬라이드 한 장이 든 `.pptx`를 만들며, 상자, 선, 화살표, 글상자를 바로 고칠 수 있습니다. 그림
+전체가 묶음 하나라서 쓰던 슬라이드에 복사해 붙이면 됩니다.
+
+- 슬라이드에서 차지할 폭을 함께 알려 주세요. PowerPoint에서는 묶음을 줄여도 글자 크기가 줄지 않습니다.
+- 맑은 고딕처럼 파일을 받는 사람의 PC에 있는 글꼴을 지정하세요.
+- 그러데이션, 무늬, 이미지, 잘라내기(clip path), 곡선을 따라 쓴 글자는 바꾸지 못합니다. 이런 부분이 있으면 이름을
+  알려 주고, 바꾸기 전까지 파일을 만들지 않습니다. 손그림의 흔들림 같은 필터 효과는 빼고 만들며 무엇을 뺐는지 알려 줍니다.
+
+새로 그리는 그림의 색도 차분해졌습니다. 요점이 되는 부분에만 바탕색을 쓰고, 그 상자에 같은 색 테두리와 글자를 겹쳐
+쓰지 않습니다. 이미 그림이 있는 문서에서는 있던 그림의 색과 글자 크기에 맞춥니다.
+
+업데이트하려면 `skills/svg-infographic/` 폴더 전체를 교체하세요. 이미 만든 SVG 파일은 바뀌지 않습니다.
+
+변환은 macOS에서 그림 200장 이상으로 확인했습니다. 글자가 모두 슬라이드에 들어 있었고, 파일은 Office Open XML 형식
+검사를 통과했으며, LibreOffice에서 원래 그림과 비교했습니다. 이번 버전을 Windows에서 실행해 보지는 않았습니다.
+
+- [Package / 패키지](https://github.com/kyungseo/skillstead/tree/svg-infographic/v0.14.0/skills/svg-infographic)
+- [Changelog / 변경 기록](https://github.com/kyungseo/skillstead/blob/svg-infographic/v0.14.0/skills/svg-infographic/CHANGELOG.md)
+- [Changes / 변경 비교](https://github.com/kyungseo/skillstead/compare/svg-infographic/v0.13.0...svg-infographic/v0.14.0)
+
+The versioned unit is `skills/svg-infographic/`. GitHub source archives contain the whole repository snapshot, not a standalone skill package.
+GitHub 소스 압축 파일에는 저장소 전체가 들어 있습니다. 설치 대상은 `skills/svg-infographic/` 폴더입니다.

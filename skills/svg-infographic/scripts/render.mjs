@@ -294,8 +294,10 @@ export async function dumpDom(exePath, argv, { timeoutMs = 30000, maxBytes = 64 
       resolve({ stdout, stderr, reason });
     };
     const timer = setTimeout(() => stop("timeout"), timeoutMs);
+    // A chunk can end in the middle of a character. Decoding each chunk by itself would break Hangul.
+    child.stdout.setEncoding("utf8"); child.stderr.setEncoding("utf8");
     child.stdout.on("data", (b) => {
-      bytes += b.length;
+      bytes += Buffer.byteLength(b);
       if (bytes <= maxBytes) stdout += b;
       // What we want is the probe output, not the whole dump. Once it appears we wait no longer.
       if (/<\/pre>/.test(stdout)) stop("done");

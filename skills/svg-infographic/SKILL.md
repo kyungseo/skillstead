@@ -1,9 +1,9 @@
 ---
 name: svg-infographic
-description: Draw technical and structured figures as editable SVG plus a crisp PNG. Use whenever the user asks for a figure, diagram, infographic or picture of how something works, even in one short line with no other detail ("draw this", "add a diagram to this doc"). Finds the point in the source material, shows the flow or relation that carries it, and checks the drawn result. Covers architecture and topology, process and data flows, feedback loops, before/after and side-by-side comparisons, responsibility boundaries, stage tables, layers, roadmaps, decision matrices and social one-pagers. First-class Korean/CJK text. Optional hand-drawn sketch preset. Not for photo or illustration work, data-accurate statistical charts, mascots or logos.
+description: Draw technical and structured figures as editable SVG plus a crisp PNG. Use whenever the user asks for a figure, diagram, infographic or picture of how something works, even in one short line with no other detail ("draw this", "add a diagram to this doc"). Finds the point in the source material, shows the flow or relation that carries it, and checks the drawn result. Can turn a figure into editable PowerPoint (PPTX) shapes. Covers architecture and topology, process and data flows, feedback loops, before/after and side-by-side comparisons, responsibility boundaries, stage tables, layers, roadmaps, decision matrices and social one-pagers. First-class Korean/CJK text. Optional hand-drawn sketch preset. Not for photo or illustration work, data-accurate statistical charts, mascots or logos.
 license: LICENSE.txt
 metadata:
-  version: 0.13.0
+  version: 0.14.0
 ---
 
 # svg-infographic
@@ -92,19 +92,31 @@ Starting points for a figure placed in a document. Check legibility at the size 
 
 Colours, light background:
 
-| Part | Fill | Line | Text |
-| --- | --- | --- | --- |
-| Page | `#F7F7F5` | | title `#252B35`, secondary `#636A75` |
-| Card, the default | `#FFFFFF` | `#DEE0E2` | body `#363A40` |
-| Main | `#EAF0F6` | `#2E6DA4` | `#193C5A` |
-| Second kind | `#EFEEF6` | `#5B54A8` | `#322E5C` |
-| Result, allowed | `#ECF4F1` | `#3F8F72` | `#234F3F` |
-| Caution | `#FAF4E8` | `#B08434` | `#6B4C12` |
-| Failure, blocked | `#FAEDEB` | `#B45A50` | `#7A2F27` |
-| Dark panel | `#193C5A` | | `#FFFFFF`, secondary `#C9D8E6` |
+| Part | Fill | Small marks in that colour: dot, check, bar, icon |
+| --- | --- | --- |
+| Page | `#F7F7F5` | |
+| Card, the default | `#FFFFFF`, border `#DEE0E2` | |
+| Area holding several cards | `#F0F2F5` | |
+| Main | `#E2ECF9` | `#2E6DA4` |
+| Result, allowed | `#E7F5ED` | `#329568` |
+| Caution, outside, changed | `#F9EFE4` | `#AD7227` |
+| Failure, blocked | `#FDECEB` | `#BB625D` |
+| Another party | `#F1EFFC` | `#8272BF` |
+| Dark panel, one or two at most | `#193C5A`, text `#FFFFFF` and `#C9D8E6` | |
 
-Start with white cards on the page colour and blue for what matters. Bring in another colour only for a part that
-plays a different role, and use it the same way everywhere. When an icon helps readers find their place, reuse a path from `node <this skill>/scripts/skin.mjs icons --json`.
+Text is `#252B35` for titles and names, `#363A40` for body, `#636A75` for secondary, on tinted boxes too. Arrows are
+`#5B7186`.
+
+- **Colour says where to look.** Start with white cards and grey lines. Tint only what carries the point: blue for the
+  main part, and usually one other colour for what differs, such as where it stops or what changes. When every step
+  has its own colour, nothing stands out.
+- **A tinted box needs no outline and no coloured text.** Fill, border and wording in the same hue, repeated in several
+  hues, is what makes a figure look noisy. Colour an arrow only when it is blocked or is the point itself.
+- **Several states in a list or table** get a small coloured mark with a word next to it, not a coloured box each.
+- **Several figures in one document** use the same colour for the same meaning. If the document already has figures,
+  open one or two first and match their colours, text sizes and lines.
+
+When an icon helps readers find their place, reuse a path from `node <this skill>/scripts/skin.mjs icons --json`.
 
 **Words.** Short titles, then one or two short lines. Write the way a colleague would say it, in the language of the
 source. Avoid internal codes the reader has not met.
@@ -147,6 +159,22 @@ out. Call a new figure finished only when the final `--review` run exits 0 and y
 source. Otherwise say what failed or remains unchecked.
 
 Save where the user asked, or beside the document being illustrated. Do not overwrite unrelated files.
+
+**For PowerPoint**, when the figure should stay editable there, convert the finished SVG to shapes:
+
+```bash
+node <this skill>/scripts/to-pptx.mjs figure.svg [more.svg ...] --out figures.pptx --width 640 --font "Malgun Gothic"
+```
+
+Each SVG becomes one slide holding one group, with the title and description as its name and alt text. Boxes, lines,
+arrows and text boxes can be edited, and the group can be copied into another deck.
+
+- `--width` is the width it will take on the slide, in points. A 16:9 slide is 960 wide. PowerPoint does not scale text
+  when a group is resized, so convert again for another width.
+- `--font` is a font the people opening the file have. Without it, the first font named in the SVG is used.
+- Exit 4 means nothing was written, because the figure uses a gradient, pattern, image, clip path or text on a path.
+  Replace the named parts with flat shapes in the SVG and convert again. Pass on any `left out` note to the user.
+- Look at the slide next to the PNG before handing it over. Another font can make a label wider than its box.
 
 ## Other routes
 

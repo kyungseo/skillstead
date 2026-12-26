@@ -25,7 +25,7 @@ GitHub 릴리스 준비, 자연스럽고 정확한 글쓰기, 인물 사진을 �
 
 | 스킬 | 이런 작업에 적합 | 버전 | 지원 실행 환경 | 성숙도 |
 | --- | --- | --- | --- | --- |
-| [`svg-infographic`](./skills/svg-infographic/README.ko.md) | 아키텍처 설명, 작업 흐름, 비교 자료를 수정 가능한 SVG와 검증된 2× PNG로 제작 | `0.13.0` | Supported: Claude Code + Codex | Stable |
+| [`svg-infographic`](./skills/svg-infographic/README.ko.md) | 아키텍처 설명, 작업 흐름, 비교 자료를 수정 가능한 SVG와 검증된 2× PNG로 제작 | `0.14.0` | Supported: Claude Code + Codex | Stable |
 | [`docs-claim-check`](./skills/docs-claim-check/README.ko.md) | 공개 문서의 주장이 제공된 근거로 뒷받침되는지 확인 | `0.11.0` | Claude Code | Stable |
 | [`github-release-guide`](./skills/github-release-guide/README.ko.md) | 비공개 GitHub 저장소의 첫 공개 전환 또는 공개 후 매 버전 릴리스를 점검하고 단계별로 안내 | `0.10.0` | Supported: Claude Code + Codex | Stable |
 | [`writing-quality-editor`](./skills/writing-quality-editor/README.ko.md) | 사용자 문서를 처음부터 작성하거나 자연스럽게 다듬고, 사실·의도·목소리·운영 제약을 보존하면서 영어↔한국어 내용을 재구성 | `0.19.0` | Supported: Claude Code + Codex | Stable |
@@ -73,7 +73,8 @@ GitHub의 **Latest** 배지는 가장 최근에 발행된 개별 스킬 릴리�
 ### svg-infographic
 
 기술 다이어그램을 이미지로만 만들면 나중에 문구나 구조를 수정하기 어렵습니다. `svg-infographic`은 한 줄
-요청으로 수정 가능한 SVG와 2× PNG를 만들고, 그려진 결과에 눈에 띄는 결함이 있는지 검사합니다.
+요청으로 수정 가능한 SVG와 2× PNG를 만들고, 그려진 결과에 눈에 띄는 결함이 있는지 검사합니다. 완성한
+그림은 PowerPoint에서 고칠 수 있는 도형으로도 바꿀 수 있습니다.
 
 아키텍처, 클라우드 구성도, 작업 및 승인 흐름, 변경 전후 비교, 로드맵, 계층 구조, 정성적 비교표,
 한국어 기술 요약 자료를 만들 때 적합합니다.

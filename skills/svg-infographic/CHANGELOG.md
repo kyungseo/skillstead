@@ -11,6 +11,26 @@ automated checks read the topmost released heading to confirm it matches `metada
 `SKILL.md`. The full grammar is documented at
 [`docs/VERSIONING.md`](https://github.com/kyungseo/skillstead/blob/main/docs/VERSIONING.md).
 
+## [0.14.0] — 2026-12-26
+
+### Added
+
+- `scripts/to-pptx.mjs` turns finished SVGs into PowerPoint shapes that can still be edited, one slide per figure. Boxes,
+  lines, arrows and text boxes stay separate inside one named group with alt text. `--width` sets the drawn width and
+  `--font` the font. If a figure uses something that has no editable counterpart, the script names it, writes nothing,
+  and exits with 4.
+
+### Changed
+
+- Colours are quieter. Tinted boxes no longer carry an outline and text in the same hue, the tints share one lightness,
+  and arrows are one grey. The guidance is to tint only what carries the point: blue, and usually one more colour.
+- Figures added to a document that already has some follow their colours, text sizes and lines.
+
+### Fixed
+
+- Text read back from the browser could lose a Korean character in long output. This affected the names shown by
+  `check-figure.mjs`.
+
 ## [0.13.0] — 2026-12-26
 
 ### Changed

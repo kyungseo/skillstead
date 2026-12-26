@@ -49,6 +49,7 @@ entries:
   - { path: scripts/render.mjs, kind: production-entrypoint }
   - { path: scripts/text-metrics.mjs, kind: production-lib }
   - { path: scripts/check-figure.mjs, kind: production-entrypoint }
+  - { path: scripts/to-pptx.mjs, kind: production-entrypoint }
   - { path: scripts/projection.mjs, kind: production-entrypoint }
   - { path: scripts/compose.mjs, kind: production-entrypoint }
   - { path: scripts/measure-text.mjs, kind: production-entrypoint }
@@ -119,6 +120,7 @@ entries:
   - { path: scripts/preflight.test.mjs, kind: verification }
   - { path: scripts/skin.test.mjs, kind: verification }
   - { path: scripts/check-figure.test.mjs, kind: verification }
+  - { path: scripts/to-pptx.test.mjs, kind: verification }
   - { path: scripts/check-svg.test.mjs, kind: verification }
   - { path: scripts/check-layout.test.mjs, kind: verification }
   - { path: scripts/run-tests.sh, kind: verification }
