@@ -22,6 +22,8 @@ automated checks read the topmost released heading to confirm it matches `metada
   to `references/manual-route.md`. Those routes work as before.
 - When an existing figure is redrawn, its conditions, exceptions and numbers are checked one by one. The measured check
   cannot see content that was left out.
+- For sketch drawings and machines without Node.js, the point and the arrangement are now decided the same way. The
+  scene-type table is only for fixed TypePack scenes.
 - The README files describe the new workflow. The agent no longer lists defaults and waits before drawing.
 
 ### Added

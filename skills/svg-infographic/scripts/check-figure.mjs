@@ -59,7 +59,7 @@ function probe() {
     }
   }
   const solid = (e) => { const c = getComputedStyle(e); return c.fill !== "none" && parseFloat(c.fillOpacity) > 0.95 && parseFloat(c.opacity) > 0.95 && !/, 0\)$|^url/.test(c.fill); };
-  const areas = shapes.filter((e) => !isArrow(e) && e.tagName !== "line").map((e) => ({ e, ...bounds(e), solid: solid(e) })).filter((a) => a.r - a.l > 40 && a.b - a.t > 18);
+  const areas = shapes.filter((e) => !isArrow(e) && e.tagName !== "line").map((e) => ({ e, ...bounds(e), solid: solid(e) })).filter((a) => a.r - a.l > 14 && a.b - a.t > 12);
   const inside = (t, a) => { const x = (t.l + t.r) / 2, y = (t.t + t.b) / 2; return x > a.l && x < a.r && y > a.t && y < a.b; };
   const full = (a) => a.r - a.l > W * 0.97 && a.b - a.t > H * 0.97;
   const size = (a) => (a.r - a.l) * (a.b - a.t);

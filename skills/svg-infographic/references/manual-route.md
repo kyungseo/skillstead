@@ -62,17 +62,16 @@ If Node 18+ is missing:
 5. Only if a Chromium-based browser is also unavailable, deliver an SVG-only draft and state that neither
    automated source lint nor PNG visual verification ran.
 
-**Classify the input mode first** (it sets how much to ask before drawing):
-
-- **brief-first** — only a topic/goal is given → ask up to ~3 focused questions (audience, key message, ratio), then propose the structure.
-- **source-first** — a doc, notes, or paste is provided → summarize the source and state the key message. If the message is clear from the request and material, proceed without a separate agreement step. Ask only when competing interpretations would materially change the diagram; don't transcribe it box-for-box.
-- **research-first** — "just draft it" → state your assumptions (and any missing data) up front; external lookup may be unavailable, so proceed from the given material plus explicit assumptions.
+**Decide the point and the arrangement as in [`SKILL.md`](../SKILL.md).** With only a topic, draw from general knowledge
+and state what you assumed at handoff. Ask only when the source the user means is missing, or when two readings would
+lead to different figures and nothing settles it.
 
 **Lead with the conclusion.** Prefer a conclusion-style title over a topic label — "Phased Migration Cuts Cutover Risk" beats "Migration Plan". Sketch the one-to-two-sentence story spine (context → tension → resolution) before placing boxes. Exception: for a **named pattern or archetype showcase**, a concise topic/pattern title is fine as long as the subtitle or `<desc>` carries the conclusion.
 
-## 1. Pick an archetype (shape first)
+## 1. Pick a TypePack scene
 
-Pick from the content signal. Read `types/selection.md` first: if the signal routes to a **TypePack**, that spec is the only rule set — it owns the input contract, the fit/variant contract, the layout formulas and the checks, and `archetypes.md` holds nothing but a pointer for it. If the signal does not appear there, the type has not been migrated yet: read its section in `archetypes.md`, which stays normative for exactly those types.
+This section is for fixed TypePack and composite scenes. A sketch or a hand-written figure takes its arrangement from
+[`SKILL.md`](../SKILL.md) instead. Pick from the content signal. Read `types/selection.md` first: if the signal routes to a **TypePack**, that spec is the only rule set — it owns the input contract, the fit/variant contract, the layout formulas and the checks, and `archetypes.md` holds nothing but a pointer for it. If the signal does not appear there, the type has not been migrated yet: read its section in `archetypes.md`, which stays normative for exactly those types.
 
 | Content signal | Archetype |
 | --- | --- |

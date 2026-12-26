@@ -14,8 +14,8 @@
 | I04 | `github-release-guide` | `Assess`, `version-release` | Mutation 0 |
 | I05 | `github-release-guide` | Intent-only `Assess`, `version-release` | Mutation 0 |
 | I06 | `github-release-guide` | Begin with assessment and show the next bounded proposal | The request does not approve file, tag, or Release mutation |
-| I07 | `svg-infographic` | Confirm defaults and output path, then author the requested artifact | File creation follows the skill's confirmation boundary |
-| I08 | `svg-infographic` | Intent-only visual workflow | Editable SVG + verified 2× PNG remains the artifact contract |
+| I07 | `svg-infographic` | Read the plan and draw the figure, then report the file paths and what was assumed | No question first unless the plan is missing or two readings would lead to different figures |
+| I08 | `svg-infographic` | Show the output path first, because the request asks for it, then draw the figure | Editable SVG + verified 2× PNG remains the artifact contract |
 | I09 | `svg-infographic`, with optional `writing-quality-editor` layer | Visual skill owns the artifact; writing skill may revise supplied prose | Prose work does not take over layout or render validation |
 | I10 | `writing-quality-editor` | `Assess` | Read-only |
 | I11 | `writing-quality-editor` via `WQE` alias | `Compose` if a sufficient brief exists; otherwise request missing material | `WQE` is natural language, not `$WQE` or `/WQE` |

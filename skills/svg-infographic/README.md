@@ -15,7 +15,7 @@ defects to fix before the figure is called finished.
 Point at the material and ask. You do not need to name a format.
 
 ```text
-Use svg-infographic to draw a figure for the deployment section of this README.
+Use svg-infographic to draw a figure of the "How It Works" section in this README.
 ```
 
 Add the reader, language, size, or output folder when they matter. Otherwise the agent chooses, saves the files beside
@@ -23,9 +23,9 @@ the document, and tells you what it assumed or left out.
 
 ## Runtime Support
 
-**Supported: Claude Code + Codex.** Evidence covers the same frozen, fresh-context briefs on macOS and a fresh
-Codex App task in a Windows 11 ARM64 VM. The Windows result applies to that recorded VM configuration,
-not every Windows machine or filesystem. Linux browser rendering remains documented but unverified.
+**Supported: Claude Code + Codex.** The current workflow was run with both on macOS. The Windows check was done with an
+earlier version, in the Codex App on a Windows 11 ARM64 VM, and applies to that setup rather than to every Windows
+machine. Linux browser rendering remains documented but unverified.
 
 ## Best For
 
@@ -41,8 +41,9 @@ not every Windows machine or filesystem. Linux browser rendering remains documen
    It keeps the conditions that would change the conclusion and leaves the other sections to the text.
 2. **Draw it.** It chooses the arrangement that makes the key relationship easiest to see, works out the grid, and writes
    the SVG.
-3. **Render and measure.** `scripts/render.mjs figure.svg --review` checks the source, exports the 2× PNG, and measures
-   the drawn figure in the browser. Exit code 7 means it found a visible defect, 8 means it could not measure the figure.
+3. **Render and measure.** `scripts/render.mjs figure.svg --review` checks the source, saves the 2× PNG, and then measures
+   the drawn figure in the browser. Exit code 7 means it found a visible defect, 8 means it could not measure the
+   figure. The PNG is saved in both cases, so check the result before you use it.
 4. **Look and compare.** It opens the PNG and checks the claims, labels, and numbers against the source. When it redraws
    an existing figure, it also checks that no condition or number was lost.
 5. **Hand over.** You get both file paths, one sentence on what the figure shows, and what was assumed or left out. A
@@ -51,18 +52,11 @@ not every Windows machine or filesystem. Linux browser rendering remains documen
 The measurement finds visible faults. It cannot tell whether the content is right, so read the figure before you
 publish it.
 
-When explicitly requested, a separate optional step may project that already verified canonical pair onto one of
-three bundled 4:5 presentation surfaces (paper notebook, gallery wall, portrait monitor) or a strict user manifest.
-If the request asks for projection but names no surface, paper notebook is used; an explicit surface always wins.
-Paper/material surfaces use a fixed print-like blend while displays retain a restrained screen treatment; neither
-permits free-form filtering. The derived PNG and receipt never replace the editable SVG or canonical PNG.
+### Place a finished figure in a template
 
-### Optional presentation projection
-
-Ask in ordinary language: “Use `svg-infographic` to create an image that fits what I described, then present the
-result with the notebook template.” You can choose the gallery wall or portrait monitor instead. The skill currently
-includes three starter templates—paper notebook, gallery wall, and portrait monitor—and uses paper notebook when you
-request projection without choosing one.
+On request, the checked PNG is placed in a 4:5 template and saved as a separate PNG: a paper notebook, a gallery wall, or
+a portrait monitor. Ask in ordinary language: “Use `svg-infographic` to draw what I described, then show the result with
+the notebook template.” The notebook is used when you do not name one. The original SVG and PNG stay as they are.
 
 To show a signature in the lower-right corner, add something like, “Use `kyungseo.github.io` as the signature.” You
 can also leave it blank. Start with the **[presentation examples](../../gallery/index.html)**. Developers who need the

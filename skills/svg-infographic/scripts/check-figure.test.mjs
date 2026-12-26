@@ -24,6 +24,7 @@ test("a tidy figure has no defects", { skip }, async () => {
 test("text past its box, past the canvas and over other text", { skip }, async () => {
   assert.ok(codes(await check("over", box(40, 100, 80, 60, "far too long for this box"))).includes("text-overflow"));
   assert.ok(codes(await check("left", `<rect x="60" y="100" width="200" height="60" fill="#EEE"/><text x="210" y="136" font-size="18">starts inside, ends far outside</text>`)).includes("text-overflow"));
+  assert.ok(codes(await check("chip", box(40, 100, 32, 16, "long label"))).includes("text-overflow"));
   assert.ok(codes(await check("clip", `<text x="560" y="100" font-size="18">cut off here</text>`)).includes("text-clipped"));
   assert.ok(codes(await check("pile", `<text x="60" y="100" font-size="18">one line</text><text x="70" y="104" font-size="18">another</text>`)).includes("text-overlap"));
 });

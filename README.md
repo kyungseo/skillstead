@@ -73,7 +73,7 @@ not need to participate in that release path.
 ### svg-infographic
 
 Technical diagrams often begin as prose and end as hard-to-edit screenshots. `svg-infographic` turns a
-one-line request into editable SVG, measures the drawn result for visible defects, and exports a 2× PNG.
+one-line request into editable SVG and a 2× PNG, then measures the drawn result for visible defects.
 
 Use it for architecture and cloud topology, process or approval flows, before/after migrations, roadmaps,
 layer models, qualitative matrices, and Korean/CJK-ready technical one-pagers.
