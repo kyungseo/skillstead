@@ -84,7 +84,7 @@ The line box is a **source-coordinate model**, not rendered ink measurement. `mi
 
 ## 6. Color & contrast
 
-- **Tokens:** every paint-bearing shape carries direct `fill`/`stroke` plus `data-fill-role`/`data-stroke-role` annotations (SKILL.md §3, design-kernel §5). Colors encode role, not decoration — rebrand by re-running the `skin.mjs` materializer against a profile, never by hand-editing hex or maintaining a variable block.
+- **Tokens:** every paint-bearing shape carries direct `fill`/`stroke` plus `data-fill-role`/`data-stroke-role` annotations (manual-route.md §3, design-kernel §5). Colors encode role, not decoration — rebrand by re-running the `skin.mjs` materializer against a profile, never by hand-editing hex or maintaining a variable block.
 - **Dark variant:** a separate direct-paint artifact (`diagram.light.svg` / `diagram.dark.svg`), each materialized from the same profile — never a `prefers-color-scheme` media query inside one SVG (design-kernel §5). PNG renders from each artifact directly.
 - **On-focus text:** default to **light (white/near-white) text on a saturated fill** — never dark text on a mid/dark accent. A light-tinted chip may keep dark ink; a saturated fill needs light text. Annotate those labels `data-fill-role="on-focus"` with a direct light fill.
 - **Gotcha — blanket text color rules hide contrast problems.** An inline `fill="#FFFFFF"` usually wins over a global `text{ fill:… }` rule in headless Chrome, but inherited text (`<tspan>`, grouped labels, generated variants) can silently lose its on-focus contrast. When the diagram mixes dark body text and light on-focus text, **avoid a blanket `text{fill}` rule entirely** — set ink color per group/class — and always inspect the PNG (aim for an AA-like separation).
@@ -126,7 +126,7 @@ Need an icon that isn't in the set? Compose it from the same 24×24 line grammar
 
 Use `scripts/render.sh` when possible; it automates everything below plus the dimension check. This manual path
 also preserves the pre-v0.7.1 quality floor when Node 18+ is unavailable and the user declines installation.
-Complete every SKILL.md §4 source-check item before rendering; this path replaces the automated lint, not the
+Complete every manual-route.md §4 source-check item before rendering; this path replaces the automated lint, not the
 manual checks or PNG review.
 
 Any Chromium-based browser works — Chrome, Microsoft Edge, or Chromium — with the **same headless flags on every OS**. Discover the binary first (use the first that resolves):
@@ -177,7 +177,7 @@ tool only for this check:
   installed image/file utility and record when exact verification is unavailable.
 - **Windows PowerShell:** load the image with `System.Drawing.Image`, read `Width` and `Height`, then dispose it.
 
-After the dimension check, perform SKILL.md §7 visual QA. Report automated source lint as not run, while reporting
+After the dimension check, perform manual-route.md §7 visual QA. Report automated source lint as not run, while reporting
 the manual source checklist and PNG checks separately.
 
 Notes:

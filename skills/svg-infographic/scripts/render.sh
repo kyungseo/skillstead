@@ -8,7 +8,7 @@
 # no second discovery/path matrix (C5R1-CX-F1).
 #
 # Usage:
-#   render.sh input.svg [output.png] [--scale N] [--transparent]
+#   render.sh input.svg [output.png] [--scale N] [--transparent] [--review]
 #
 # Exit codes: 0 ok · 1 usage/input error · 2 no browser · 3 render failed ·
 #             4 dimension mismatch · 5 source lint hard errors ·

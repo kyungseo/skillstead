@@ -2,7 +2,7 @@
  "schemaVersion": 2,
  "generatedBy": "skillstead_validate gallery",
  "note": "Generated view. Every field is owned by the manifest, locale catalog, an input payload, a receipt or an artifact — this file is authority for none of them. `verified` attaches to the SVG only; PNGs are a present/digest inventory.",
- "runtimeSurfaceDigest": "sha256:695eb7cc8f94588fc20a18259fb1b3b74d83b3f101701fbb9baaa65e6ac38d96",
+ "runtimeSurfaceDigest": "sha256:7ac59f1a5922ac420f0e1db1b9169fc6e37f265420fb2f4fe2b3ec1f3bb0a90b",
  "tokens": "gallery/tokens.json",
  "presentation": {
   "source": "gallery/locale.json",
@@ -613,7 +613,7 @@
      ],
      "unrendered": null,
      "svg": "examples/svg-infographic/typepacks/cards-kpi-grid/cards-kpi-grid.ko.svg",
-     "svgDigest": "sha256:5a75bd3e76cf3e628d9a80b3552afd03117a687a37e54f99f98468009ceacda2",
+     "svgDigest": "sha256:2ae7fb6b14591224324094009e0a990cb43f4388311c0d70cc51fd3040a077b7",
      "receipt": "examples/svg-infographic/typepacks/cards-kpi-grid/cards-kpi-grid.ko.json",
      "verified": true,
      "evidence": {
@@ -623,7 +623,7 @@
      },
      "png": {
       "path": "examples/svg-infographic/typepacks/cards-kpi-grid/cards-kpi-grid.ko.png",
-      "digest": "sha256:4c754a0208b2922c8d5844c1f282efedcef610bec53bf39ce9b969c2db8132f5",
+      "digest": "sha256:9233e58076feab9ebaed84a89e99bd79092594db4c563d1e6fdcf52233ee6ccf",
       "verified": null,
       "note": "render of the verified SVG; not itself re-verified"
      }
@@ -649,7 +649,7 @@
      ],
      "unrendered": null,
      "svg": "examples/svg-infographic/typepacks/cards-kpi-grid/cards-kpi-grid.en.svg",
-     "svgDigest": "sha256:09f152e33909b57049a924baac833259bc6ddbb17fc3689a133ad249f5c0de16",
+     "svgDigest": "sha256:0a4db72f582a4086ad5fe55939d3625cf07980ce05c2facddc0217220aae6bf0",
      "receipt": "examples/svg-infographic/typepacks/cards-kpi-grid/cards-kpi-grid.en.json",
      "verified": true,
      "evidence": {
@@ -659,7 +659,7 @@
      },
      "png": {
       "path": "examples/svg-infographic/typepacks/cards-kpi-grid/cards-kpi-grid.en.png",
-      "digest": "sha256:697e277b0da4a6ceef5f069e2ce10cc1afce8a39a7a5837a1ca934b1ce9a8888",
+      "digest": "sha256:3f4ac2d4d82f88df43c45a3d0c888f61b28c6c9dbbbe87f69e84b4aef2e233d9",
       "verified": null,
       "note": "render of the verified SVG; not itself re-verified"
      }
@@ -1605,7 +1605,7 @@
      ],
      "unrendered": null,
      "svg": "examples/svg-infographic/typepacks/topology-component/topology-component.ko.svg",
-     "svgDigest": "sha256:eb8772044b313e2054b3d91bfe96ad1c606eae0143c4b486835e972ab29cbe3b",
+     "svgDigest": "sha256:aace0040bb1e7995d05544a7452a57be0cd105ce9995b6cdbee0d9566d613b3b",
      "receipt": "examples/svg-infographic/typepacks/topology-component/topology-component.ko.json",
      "verified": true,
      "evidence": {
@@ -1615,7 +1615,7 @@
      },
      "png": {
       "path": "examples/svg-infographic/typepacks/topology-component/topology-component.ko.png",
-      "digest": "sha256:1fb32884a6e2c38884b3fc5f40f1d81a40d36e8dfd204a9d265463bd465b72ba",
+      "digest": "sha256:2e6d19f362b5b40cc4dd40a37d11f38ff026bbbafd3f4f0afc78100df35cfdac",
       "verified": null,
       "note": "render of the verified SVG; not itself re-verified"
      }
@@ -1646,7 +1646,7 @@
      ],
      "unrendered": null,
      "svg": "examples/svg-infographic/typepacks/topology-component/topology-component.en.svg",
-     "svgDigest": "sha256:c2e159f28f9f34d536fcce9f6ab052403cb1c1646a7f294ad3027f5ef39a5e8f",
+     "svgDigest": "sha256:da69b4248a58e6aae48d42a4cde72507d8fb9b2bd2a3d7620072dfdaa06360aa",
      "receipt": "examples/svg-infographic/typepacks/topology-component/topology-component.en.json",
      "verified": true,
      "evidence": {
@@ -1656,7 +1656,7 @@
      },
      "png": {
       "path": "examples/svg-infographic/typepacks/topology-component/topology-component.en.png",
-      "digest": "sha256:1667b655d8c5e79d31a47b8a83df672e375e5eb340fb5b745def01fc369975c1",
+      "digest": "sha256:931265a23a7a1d49f90231e0306b0c9bad929c8d3e4501a4a4075ea7eb2eb655",
       "verified": null,
       "note": "render of the verified SVG; not itself re-verified"
      }

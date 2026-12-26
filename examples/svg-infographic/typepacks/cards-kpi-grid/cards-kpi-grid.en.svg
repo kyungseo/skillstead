@@ -20,7 +20,7 @@
   </g>
   <g data-comp-entity="delivery" data-entity="delivery">
     <rect x="348" y="136" width="300" height="124" rx="12" fill="#FFFFFF" stroke="#DEE0E2" stroke-width="1" data-fill-role="surface" data-stroke-role="rule" data-layout-item="cards-row-0"/>
-    <circle cx="384" cy="198" r="17" fill="#E4EDF3" data-fill-role="surface-tint"/><g data-icon-id="rocket" transform="translate(375,189) scale(0.8)"><path d="M12 3 C15 7 15 13 12 21 C9 13 9 7 12 3" fill="none" data-stroke-role="focus" stroke="#2E6DA4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <circle cx="384" cy="198" r="17" fill="#E4EDF3" data-fill-role="surface-tint"/><g data-icon-id="rocket" transform="translate(375,189) scale(0.8)"><path d="M12 3 C15.5 5.5 16.5 9 16 14.5 H8 C7.5 9 8.5 5.5 12 3 M12 8 A1.6 1.6 0 1 0 12 11.2 A1.6 1.6 0 1 0 12 8 M8 11 L5 15 V18 L8.2 16 M16 11 L19 15 V18 L15.8 16 M10 17.5 L12 21 L14 17.5" fill="none" data-stroke-role="focus" stroke="#2E6DA4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
     <text font-size="15" font-weight="700" fill="#252B35" data-fill-role="ink" dominant-baseline="central"><tspan x="410" y="189.5">Automated delivery</tspan></text>
     <text font-size="12.5" fill="#636A75" data-fill-role="muted" dominant-baseline="central"><tspan x="410" y="210.5">Only verified changes ship</tspan></text>
   </g>

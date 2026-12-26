@@ -4,8 +4,8 @@
  "note": "Written by the render step, not by `gallery --write`. A regenerated SVG stays failing here until its PNG is re-rendered.",
  "scale": 2,
  "renderer": {
-  "skills/svg-infographic/scripts/render.mjs": "sha256:e61518a8605e33f289e46960396ec162ebb90721c101b7c0d6c5e5f22fdcd04c",
-  "skills/svg-infographic/scripts/render.sh": "sha256:1515fbab7fb6ec2b7a76e50055e8c9160a4c8bb974487e48d25c7259f70ade35"
+  "skills/svg-infographic/scripts/render.mjs": "sha256:58985e0b44eb25603c2a5336b707149ad46c851e48ad502051a99e2bcad6255a",
+  "skills/svg-infographic/scripts/render.sh": "sha256:ac627447c0bae1351cbab9bb673bd804d39323be9dc2e95a0f1f2d19428eaecd"
  },
  "locales": {
   "ko": {
@@ -41,7 +41,7 @@
    ],
    "output": {
     "path": "gallery/contact-sheet.ko.png",
-    "digest": "sha256:652bfb716876c05a5db2bbefec661220110e491219424fa0c8365884e7c6f7a8",
+    "digest": "sha256:4e488ee7c95ac29d39e9d4a3b4c422a707d8f7b1d29a82b2a05b722daa6fd232",
     "pixels": [
      2160,
      1448
@@ -81,7 +81,7 @@
    ],
    "output": {
     "path": "gallery/contact-sheet.en.png",
-    "digest": "sha256:229ac15f825e26f1305c89aec6fafecd3f6cfe732dd2c7d531a51c5925aff13a",
+    "digest": "sha256:01c4bd9ad6f3b969fd7ec62100229251932749b7f417823b18d8486a1a1c061a",
     "pixels": [
      2160,
      1448
