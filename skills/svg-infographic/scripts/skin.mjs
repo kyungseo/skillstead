@@ -2253,9 +2253,9 @@ function main() {
     const receipt = { schemaVersion: 1, command: "icons", count: ICON_IDS.length,
       ids: ICON_IDS, icons: ICON_IDS.map((id) => ({ id, viewBox: "0 0 24 24", path: ICON_PATHS[id] })),
       errors: [], warnings: [] };
-    if (opts["--json"]) console.log(JSON.stringify(receipt, null, 1));
-    else process.stdout.write(ICON_IDS.join("\n") + "\n");
-    process.exit(0);
+    // Return instead of exiting: process.exit() cuts piped output longer than one pipe buffer.
+    process.stdout.write(opts["--json"] ? `${JSON.stringify(receipt, null, 1)}\n` : `${ICON_IDS.join("\n")}\n`);
+    return;
   }
 
   if (cmd === "delivery") {

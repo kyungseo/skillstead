@@ -15,6 +15,15 @@ Granular, per-change entries begin at the first public release. Earlier developm
   isolated inputs, semantic correction criteria, exact no-edit controls, and six bounded first-run observations.
   This is a repository-only fixture addition; the 0.19.0 package, installation pins, and support claims are unchanged.
 
+## 2026-12-26
+
+### Skills
+
+- `svg-infographic` `0.13.0` — replace the scene-type workflow with a short one: decide the point, draw the SVG
+  directly, measure the drawn result, hand it over. A one-line request is enough. `render.mjs --review` opens the figure
+  in the browser and reports text that leaves its box, overlapping text, and arrows through labels. TypePacks, sketch,
+  and projection still work, and existing maturity and runtime support are unchanged.
+
 ## 2026-12-23
 
 ### Skills

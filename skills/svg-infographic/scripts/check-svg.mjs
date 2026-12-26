@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // check-svg.mjs — source-level lint gate for svg-infographic SVG output.
 //
-// Enforces, before any browser render, the subset of SKILL.md §3/§4 rules that
+// Enforces, before any browser render, the subset of references/manual-route.md §3/§4 rules that
 // can be checked deterministically or with high confidence from the SVG source:
 //
 //   E-ID        duplicate element ids
@@ -33,6 +33,7 @@
 // its container, data-lint-allow="marker-footprint" on the marker, or
 // data-lint-allow="layout-geometry" on an explicitly annotated layout group.
 
+import { textWidth } from "./text-metrics.mjs";
 import { readFileSync , realpathSync } from "node:fs";
 import { pathToFileURL, fileURLToPath } from "node:url";
 import { allowedPaintSet } from "./skin.mjs";
@@ -440,7 +441,7 @@ export function lintSvg(source, filename = "input.svg") {
   let vb = null;
   const vbAttr = svgRoot.attrs.viewBox;
   if (!vbAttr) {
-    add(errors, svgRoot.line, "E-ROOT", "root <svg> has no viewBox", 'add viewBox="0 0 W H" matching the intended canvas (SKILL.md §3)');
+    add(errors, svgRoot.line, "E-ROOT", "root <svg> has no viewBox", 'add viewBox="0 0 W H" matching the intended canvas (references/manual-route.md §3)');
   } else {
     const parts = vbAttr.trim().split(/[\s,]+/).map(Number);
     if (parts.length !== 4 || parts.some(Number.isNaN) || parts[2] <= 0 || parts[3] <= 0) {
@@ -494,7 +495,7 @@ export function lintSvg(source, filename = "input.svg") {
     }
   }
   for (const ref of refs) {
-    if (!ids.has(ref.id)) add(errors, ref.line, "E-REF", `dangling reference #${ref.id} (via ${ref.via})`, "define the referenced element or remove the reference (SKILL.md §4.3)");
+    if (!ids.has(ref.id)) add(errors, ref.line, "E-REF", `dangling reference #${ref.id} (via ${ref.via})`, "define the referenced element or remove the reference (references/manual-route.md §4.3)");
   }
 
   // --- marker contract ----------------------------------------------------
@@ -546,8 +547,8 @@ export function lintSvg(source, filename = "input.svg") {
         "E-MARKER",
         `marker #${id} is referenced but does not declare markerUnits="userSpaceOnUse"${eff}`,
         maxStroke !== undefined
-          ? `set markerUnits="userSpaceOnUse", multiply markerWidth/markerHeight by ${maxStroke} (add viewBox="0 0 ${marker.attrs.markerWidth ?? 3} ${marker.attrs.markerHeight ?? 3}" first if the marker has none) to preserve the current rendered size, then reassess the head size (SKILL.md §3, authoring.md §3)`
-          : 'set markerUnits="userSpaceOnUse" with explicit user-space markerWidth/markerHeight (SKILL.md §3, authoring.md §3)',
+          ? `set markerUnits="userSpaceOnUse", multiply markerWidth/markerHeight by ${maxStroke} (add viewBox="0 0 ${marker.attrs.markerWidth ?? 3} ${marker.attrs.markerHeight ?? 3}" first if the marker has none) to preserve the current rendered size, then reassess the head size (references/manual-route.md §3, authoring.md §3)`
+          : 'set markerUnits="userSpaceOnUse" with explicit user-space markerWidth/markerHeight (references/manual-route.md §3, authoring.md §3)',
       );
       continue;
     }
@@ -582,9 +583,9 @@ export function lintSvg(source, filename = "input.svg") {
       if (worst.severity === 3) {
         add(errors, marker.line, "E-HEADSIZE", `arrowhead #${id}: ${measured} — at or beyond the ≈4× visual-fail contract`, `resize the marker viewport (or split per-width markers) — ${sizingRule}; data-lint-allow="marker-footprint" only with a reviewed reason`);
       } else if (worst.severity === 2) {
-        add(warnings, marker.line, "W-HEADSIZE", `arrowhead #${id}: ${measured} — at the ≈4× visual-fail line (SKILL.md §7)`, `resize toward ≈3× visible — ${sizingRule}`);
+        add(warnings, marker.line, "W-HEADSIZE", `arrowhead #${id}: ${measured} — at the ≈4× visual-fail line (references/manual-route.md §7)`, `resize toward ≈3× visible — ${sizingRule}`);
       } else if (worst.severity === 1) {
-        add(warnings, marker.line, "W-HEADSIZE", `arrowhead #${id}: ${measured} — below the ≈3× aim; a major-flow head this small can disappear at fit-to-page scale`, `enlarge the marker viewport toward 4.5 × shaft, and check shaft weight for the fit-to-page pass (SKILL.md §7)`);
+        add(warnings, marker.line, "W-HEADSIZE", `arrowhead #${id}: ${measured} — below the ≈3× aim; a major-flow head this small can disappear at fit-to-page scale`, `enlarge the marker viewport toward 4.5 × shaft, and check shaft weight for the fit-to-page pass (references/manual-route.md §7)`);
       }
     } else if (!proof.proven) {
       // R3-P1: an unproven visible size is NEVER a hard error and never a
@@ -599,7 +600,7 @@ export function lintSvg(source, filename = "input.svg") {
     // separately — a proven-clean marker can still be mis-sized on an edge
     // the linter could not measure.
     if (hasUnknownRef) {
-      add(warnings, marker.line, "W-HEADSIZE", `arrowhead #${id} is referenced by edge(s) whose stroke-width could not be resolved — the visible ratio is unverified for those edges`, "resolve the stroke width to a plain value (attribute, class, or inline style), or confirm those edges' head proportion in the 2× PNG (SKILL.md §7)");
+      add(warnings, marker.line, "W-HEADSIZE", `arrowhead #${id} is referenced by edge(s) whose stroke-width could not be resolved — the visible ratio is unverified for those edges`, "resolve the stroke width to a plain value (attribute, class, or inline style), or confirm those edges' head proportion in the 2× PNG (references/manual-route.md §7)");
     }
   }
 
@@ -693,7 +694,7 @@ export function lintSvg(source, filename = "input.svg") {
     for (const r of rects) {
       if (r.uncertain) continue;
       if (r.x < vb.x - SLACK || r.y < vb.y - SLACK || r.x + r.w > vb.x + vb.w + SLACK || r.y + r.h > vb.y + vb.h + SLACK) {
-        add(errors, r.el.line, "E-BOUNDS", `rect (${round1(r.x)},${round1(r.y)} ${round1(r.w)}×${round1(r.h)}) extends outside the ${vb.w}×${vb.h} viewBox`, "recompute the layout so every element sits inside the canvas margins (SKILL.md §2)");
+        add(errors, r.el.line, "E-BOUNDS", `rect (${round1(r.x)},${round1(r.y)} ${round1(r.w)}×${round1(r.h)}) extends outside the ${vb.w}×${vb.h} viewBox`, "recompute the layout so every element sits inside the canvas margins (references/manual-route.md §2)");
       }
     }
   }
@@ -832,7 +833,7 @@ export function lintSvg(source, filename = "input.svg") {
       if (subtitle.top < titleBox.bottom + subtitleGap - 0.01) violations.push(`title/subtitle gap is ${round1(subtitle.top - titleBox.bottom)}px; needs ${subtitleGap}px`);
       if (railBottom > subtitle.top - subtitleGap + 0.01) violations.push(`rail bottom leaves ${round1(subtitle.top - railBottom)}px before the subtitle; needs ${subtitleGap}px`);
       if (violations.length) {
-        add(errors, group.line, "E-LAYOUT", `page-title-header rail budget failed: ${violations.join("; ")}`, "derive rail y/height from the eyebrow and final title line before rendering (SKILL.md §2, authoring.md §1)");
+        add(errors, group.line, "E-LAYOUT", `page-title-header rail budget failed: ${violations.join("; ")}`, "derive rail y/height from the eyebrow and final title line before rendering (references/manual-route.md §2, authoring.md §1)");
       }
     } else if (role === "marker-label-row") {
       // Shared primitive (derived from design-kernel §6): a marker (rect|circle) plus a
@@ -1016,7 +1017,7 @@ export function lintSvg(source, filename = "input.svg") {
       if (dividerTop < subtitle.bottom + padBottom - 0.01) violations.push(`subtitle/divider visual gap is ${round1(dividerTop - subtitle.bottom)}px; needs ${padBottom}px`);
       if (dividerBottom > frameBottom + 0.01) violations.push(`divider visual edge is ${round1(dividerBottom - frameBottom)}px below the header budget`);
       if (violations.length) {
-        add(errors, group.line, "E-LAYOUT", `panel-header vertical budget failed: ${violations.join("; ")}`, "recompute header height and y positions before rendering (SKILL.md §2, authoring.md §4)");
+        add(errors, group.line, "E-LAYOUT", `panel-header vertical budget failed: ${violations.join("; ")}`, "recompute header height and y positions before rendering (references/manual-route.md §2, authoring.md §4)");
       } else {
         const unused = frameBottom - dividerBottom;
         const slackLimit = Math.max(16, gap);
@@ -1072,7 +1073,7 @@ export function lintSvg(source, filename = "input.svg") {
       if (Math.abs(actualIconY - targetY) > tolerance) violations.push(`icon center differs from target by ${round1(Math.abs(actualIconY - targetY))}px`);
       if (Math.abs(textCenterY - targetY) > tolerance) violations.push(`text-cluster center differs from target by ${round1(Math.abs(textCenterY - targetY))}px`);
       if (violations.length) {
-        add(errors, group.line, "E-LAYOUT", `icon-text-card center alignment failed: ${violations.join("; ")} (tolerance ${tolerance}px)`, "derive the frame, icon, and text-cluster centers from the same card center before rendering (SKILL.md §2, authoring.md §7)");
+        add(errors, group.line, "E-LAYOUT", `icon-text-card center alignment failed: ${violations.join("; ")} (tolerance ${tolerance}px)`, "derive the frame, icon, and text-cluster centers from the same card center before rendering (references/manual-route.md §2, authoring.md §7)");
       }
     }
   }
@@ -1135,7 +1136,8 @@ export function lintSvg(source, filename = "input.svg") {
       }
       if (ancestorAllows(container.el, "text-overflow")) continue;
       const bold = ln.bold ?? boldDefault;
-      const estW = estimateWidth(ln.text, fs, bold, lsDefault);
+      // The bundled face has known glyph widths; any other stack keeps the script-average estimate.
+      const estW = /^\s*['"]?pretendard/.test(family) ? textWidth(ln.text, fs, bold, lsDefault) : estimateWidth(ln.text, fs, bold, lsDefault);
       const anchor = ln.anchor ?? anchorDefault;
       let left = anchorX;
       let right = anchorX + estW;
@@ -1409,6 +1411,7 @@ export function runCli(argv) {
     console.error("usage: node check-svg.mjs file.svg [more.svg …]");
     return 2;
   }
+  const measured = argv.includes("--measured");
   let errorCount = 0;
   let warningCount = 0;
   for (const file of files) {
@@ -1428,8 +1431,15 @@ export function runCli(argv) {
       errorCount++;
       continue;
     }
-    const { errors, warnings } = lintSvg(source, file);
+    let { errors, warnings } = lintSvg(source, file);
+    // The browser measures every line right after this, so the width estimates are left out.
+    if (measured) {
+      const estimate = (f) => /^[EW]-TEXT$/.test(f.rule);
+      errors = errors.filter((f) => !estimate(f));
+      warnings = warnings.filter((f) => !estimate(f));
+    }
     paletteAndBypassChecks(source, file, paletteProfile, (kind, code, message, fix) => {
+      if (measured && code === "W-BYPASS" && message.startsWith("font-size")) return;
       const finding = { file, line: 0, rule: code, message, fix };
       (kind === "error" ? errors : warnings).push(finding);
     });

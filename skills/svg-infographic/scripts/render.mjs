@@ -16,13 +16,17 @@
 // failed Chromium-identity verification · 3 render/spawn failed · 4 dimension
 // mismatch · 5 source lint hard errors · 6 Node runtime below 18 (the same
 // preflight contract as the bash wrapper, enforced here for direct execution)
+// · 7 PNG written, but the figure has visible defects
+// · 8 PNG written, but the drawn result could not be measured.
+// 7 and 8 apply only with --review, which is for new figures. A plain export of an existing SVG prints
+// the same findings and keeps exit 0.
 //
 // Browser override: set SVG_INFOGRAPHIC_BROWSER to an executable path to skip
 // discovery (used for owner-approved outside-sandbox retries and tests). The
 // override must still be a Chromium-based browser — identity is verified
 // (--version output or executable name) and anything else fails closed;
 // substituting another renderer and labelling it a Chromium render is
-// forbidden (SKILL.md §5).
+// forbidden (references/manual-route.md §5).
 
 import { readFileSync, writeFileSync, copyFileSync, openSync, readSync, closeSync, existsSync, mkdtempSync, mkdirSync, renameSync, rmSync, statSync , realpathSync } from "node:fs";
 import { spawnSync, spawn } from "node:child_process";
@@ -320,7 +324,7 @@ export async function cleanupWithRetry(path, { rmFn = rmSync, retries = 5, delay
 // ---------------------------------------------------------------------------
 
 function usage() {
-  console.error("usage: node render.mjs input.svg [output.png] [--scale N] [--transparent]");
+  console.error("usage: node render.mjs input.svg [output.png] [--scale N] [--transparent] [--review]");
 }
 
 export async function main(argv) {
@@ -328,10 +332,12 @@ export async function main(argv) {
   let out = "";
   let scale = 2;
   let transparent = false;
+  let review = false;
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === "--scale") scale = Number(argv[++i]);
     else if (a === "--transparent") transparent = true;
+    else if (a === "--review") review = true;
     else if (a === "-h" || a === "--help") { usage(); return 0; }
     else if (a.startsWith("-")) { console.error(`unknown option: ${a}`); usage(); return 1; }
     else if (!svg) svg = a;
@@ -353,9 +359,9 @@ export async function main(argv) {
   if (!out) out = svg.replace(/\.svg$/i, "") + ".png";
 
   // --- 1. source lint gate (before any browser work) ----------------------
-  const lintExit = runLintCli([svg]);
+  const lintExit = runLintCli(review ? [svg, "--measured"] : [svg]);
   if (lintExit !== 0) {
-    console.error("source lint failed: fix the hard errors above (SKILL.md section 4), then re-run.");
+    console.error("source lint failed: fix the hard errors above (references/manual-route.md section 4), then re-run.");
     return 5;
   }
 
@@ -408,7 +414,7 @@ export async function main(argv) {
     // C5R2-P1: fail closed — an arbitrary executable must never be accepted
     // as the canonical renderer, even via the override.
     console.error(`refusing renderer ${browser.path} [via ${browser.via}]: ${identity.reason}`);
-    console.error("The canonical renderer must be a Chromium-based browser (Chrome/Edge/Chromium) - SKILL.md section 5.");
+    console.error("The canonical renderer must be a Chromium-based browser (Chrome/Edge/Chromium) - references/manual-route.md section 5.");
     return 2;
   }
   console.log(`renderer: ${browser.path} (${identity.version}) [via ${browser.via}]`);
@@ -448,12 +454,13 @@ img{display:block;width:${vb.w}px;height:${vb.h}px}
       const retry = [process.execPath, fileURLToPath(import.meta.url), svg, out];
       if (scale !== 2) retry.push("--scale", String(scale));
       if (transparent) retry.push("--transparent");
+      if (review) retry.push("--review");
       console.error("With owner approval, run this exact canonical command outside the sandbox - it repeats lint, render, exact 2x verification, and output placement:");
       console.error("  " + quoteForShell(retry));
       if (process.env.SVG_INFOGRAPHIC_BROWSER) {
         console.error(`  (keep SVG_INFOGRAPHIC_BROWSER=${process.env.SVG_INFOGRAPHIC_BROWSER} set only if that browser should still be used)`);
       }
-      console.error("Do not substitute another renderer (app browser/resvg/ImageMagick) or post-process pixels (SKILL.md section 5).");
+      console.error("Do not substitute another renderer (app browser/resvg/ImageMagick) or post-process pixels (references/manual-route.md section 5).");
       return 3;
     }
 
@@ -472,6 +479,21 @@ img{display:block;width:${vb.w}px;height:${vb.h}px}
     mkdirSync(dirname(resolve(out)), { recursive: true });
     renameSync(shot, out);
     console.log(`OK  ${out}  ${dims.w}x${dims.h}  (= ${scale}x of ${vb.w}x${vb.h} viewBox)`);
+
+    // --- 6. measure what was drawn ----------------------------------------
+    // Writing a PNG and having checked it are different results, so the last line always says which.
+    // The same staged copy and the same browser as the picture. A child process, because
+    // check-figure.mjs itself imports this module.
+    const check = spawnSync(process.execPath, [fileURLToPath(new URL("./check-figure.mjs", import.meta.url)), stage], { encoding: "utf8", timeout: 60000, env: { ...process.env, SVG_INFOGRAPHIC_BROWSER: browser.path } });
+    if (check.status !== 0 && check.status !== 7) {
+      console.log(`NOT CHECKED — the PNG was written, but the drawn result could not be measured (${(check.stderr || check.error?.code || "no answer").trim().split("\n")[0]}). ${review ? "Do not report this figure as checked. Render again, or say that only the eye has seen it." : "Inspect the PNG by eye."}`);
+      return review ? 8 : 0;
+    }
+    process.stdout.write(check.stdout);
+    if (check.status === 7) {
+      console.log(review ? "NOT FINISHED — the PNG was written so you can look at it, but it has the problems above. Fix the source and render again." : "The PNG was written. The findings above are for information; add --review to make them stop a new figure.");
+      return review ? 7 : 0;
+    }
     return 0;
   } finally {
     const cleaned = await cleanupWithRetry(tmp);

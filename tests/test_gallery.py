@@ -716,13 +716,13 @@ class GalleryModelFixtures(unittest.TestCase):
     GEOMETRY = {
         "approval-gate.en.svg": "efe9995f30bc9a3b", "approval-gate.ko.svg": "00aec18cf4232ed2",
         "before-after.en.svg": "06016bd0fbfa726a", "before-after.ko.svg": "06016bd0fbfa726a",
-        "cards-kpi-grid.en.svg": "9d1d91f82dbe16e5", "cards-kpi-grid.ko.svg": "9d1d91f82dbe16e5",
+        "cards-kpi-grid.en.svg": "baa4aedc8688effc", "cards-kpi-grid.ko.svg": "baa4aedc8688effc",
         "decision-matrix.en.svg": "e844d57f7ff4a297", "decision-matrix.ko.svg": "e844d57f7ff4a297",
         "layer-stack.en.svg": "61cfd4b35d32ba61", "layer-stack.ko.svg": "61cfd4b35d32ba61",
         "nested-scope.en.svg": "92fc9f71eebb51a3", "nested-scope.ko.svg": "92fc9f71eebb51a3",
         "process-flow.en.svg": "1d54b83952932af0", "process-flow.ko.svg": "1d54b83952932af0",
         "roadmap-timeline.en.svg": "fdbc798b58f9bb2d", "roadmap-timeline.ko.svg": "fdbc798b58f9bb2d",
-        "topology-component.en.svg": "a6734af77b8a21cd", "topology-component.ko.svg": "a6734af77b8a21cd",
+        "topology-component.en.svg": "ed429c35fcfd053a", "topology-component.ko.svg": "ed429c35fcfd053a",
     }
     GEOM_ATTRS = (r'(?:^|\s)(?:d|x|y|width|height|x1|y1|x2|y2|cx|cy|rx|ry|r|transform|points)'
                   r'="([^"]+)"')

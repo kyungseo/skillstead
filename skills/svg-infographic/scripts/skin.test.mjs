@@ -99,10 +99,13 @@ test("registry validates slots and current uniqueness", () => {
   const r = run(["registry"]);
   assert.equal(r.code, 0, r.out);
 });
-test("icon registry is the exact 22-id SSoT exposed to authoring", () => {
-  const expected = ["activity", "api", "check", "clock", "cloud", "coins", "database", "doc",
-    "flag", "gauge", "gear", "layers", "lock", "loop", "network", "queue", "rocket", "route",
-    "server", "shield", "terminal", "users"];
+test("icon registry is the exact 49-id SSoT exposed to authoring", () => {
+  const expected = ["activity", "api", "bell", "block", "box", "branch", "bulb", "calendar",
+    "chart", "chat", "check", "clock", "cloud", "coins", "compare", "copy", "database", "doc",
+    "download", "edit", "eye", "filter", "flag", "folder", "gauge", "gear", "key", "layers",
+    "link", "list", "lock", "loop", "mail", "monitor", "network", "phone", "queue", "rocket",
+    "route", "search", "server", "shield", "star", "terminal", "trash", "upload", "user", "users",
+    "warning"];
   assert.deepEqual(ICON_IDS, expected);
   const r = run(["icons", "--json"]);
   assert.equal(r.code, 0, r.out);

@@ -36,7 +36,7 @@
   "cost",
   "security"
  ],
- "artifactDigest": "sha256:5a75bd3e76cf3e628d9a80b3552afd03117a687a37e54f99f98468009ceacda2",
+ "artifactDigest": "sha256:2ae7fb6b14591224324094009e0a990cb43f4388311c0d70cc51fd3040a077b7",
  "contentFlowBounds": {
   "x": 32,
   "y": 136,
@@ -131,11 +131,11 @@
   "skillRoot": "skills/svg-infographic",
   "package": {
    "id": "svg-infographic",
-   "surfaceRevision": 18
+   "surfaceRevision": 19
   },
-  "runtimeSurfaceDigest": "sha256:695eb7cc8f94588fc20a18259fb1b3b74d83b3f101701fbb9baaa65e6ac38d96",
+  "runtimeSurfaceDigest": "sha256:b7316132dc83f1d78ebd459b2666ac84f9f30b51fd29b70af601103328348ec6",
   "source": {
-   "headCommit": "debfcbbcab068f25e6aaea2aa8c52e1cf4649b03",
+   "headCommit": "a78ee64a6bb43cee6e661bc504ddef6f60452454",
    "repoDirty": false,
    "runtimeSurfaceDirty": false
   },

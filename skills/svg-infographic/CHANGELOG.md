@@ -11,6 +11,34 @@ automated checks read the topmost released heading to confirm it matches `metada
 `SKILL.md`. The full grammar is documented at
 [`docs/VERSIONING.md`](https://github.com/kyungseo/skillstead/blob/main/docs/VERSIONING.md).
 
+## [0.13.0] — 2026-12-26
+
+### Changed
+
+- `SKILL.md` is now one short workflow: decide the point, write the SVG directly, look at the result, hand it over. A
+  one-line request is treated as the whole brief. The agent finds the point in the source, keeps the conditions that
+  would change the conclusion, and chooses the layout itself instead of starting from a scene type.
+- The detailed rules for sketch drawings, TypePack and composite scenes, page frames, and machines without Node.js moved
+  to `references/manual-route.md`. Those routes work as before.
+- When an existing figure is redrawn, its conditions, exceptions and numbers are checked one by one. The measured check
+  cannot see content that was left out.
+- For sketch drawings and machines without Node.js, the point and the arrangement are now decided the same way. The
+  scene-type table is only for fixed TypePack scenes.
+- The README files describe the new workflow. The agent no longer lists defaults and waits before drawing.
+
+### Added
+
+- `render.mjs --review` measures the drawn figure in the browser after writing the PNG. It reports text that leaves its
+  box or the canvas, overlapping text, and arrows or outlines that run through a label. Exit code 7 means a visible
+  defect was found, 8 means the result could not be measured. The PNG is still written in both cases. Without
+  `--review`, the same findings are printed and the exit code stays 0.
+- `scripts/check-figure.mjs` runs that check on an existing SVG.
+- More line icons, 49 in total. The `cloud`, `rocket`, `route` and `users` icons were redrawn.
+
+### Fixed
+
+- `skin.mjs` no longer cuts off long output when it is piped to another program.
+
 ## [0.12.1] — 2026-12-23
 
 - Source lint now rejects malformed XML (`E-XML`). A bare `&` as in `R&D`, a raw `<`, an unclosed or mismatched tag,
