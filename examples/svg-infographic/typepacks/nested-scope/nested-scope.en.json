@@ -143,9 +143,9 @@
    "id": "svg-infographic",
    "surfaceRevision": 19
   },
-  "runtimeSurfaceDigest": "sha256:b7316132dc83f1d78ebd459b2666ac84f9f30b51fd29b70af601103328348ec6",
+  "runtimeSurfaceDigest": "sha256:f365286a197fe7c115b17700b371015e9e73dcd0855995d93941dcc2f758fff8",
   "source": {
-   "headCommit": "a78ee64a6bb43cee6e661bc504ddef6f60452454",
+   "headCommit": "9f8b29bd51ad4dd082920a9001e9bf7dd024b326",
    "repoDirty": false,
    "runtimeSurfaceDirty": false
   },

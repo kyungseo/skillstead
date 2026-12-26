@@ -122,13 +122,11 @@ function probe() {
   for (let y = 0; y < R; y++) { for (let x = 0; x < C; x++) up[x] = grid[y][x] ? 0 : up[x] + 1; for (let x = 0; x < C; x++) { let h = up[x]; for (let j = x; j < C && h; j++) { h = Math.min(h, up[j]); best = Math.max(best, h * (j - x + 1)); } } }
   const share = Math.round((best / (R * C)) * 100);
   if (share > 32) add("empty-area", `${share}%`, share);
-  const pre = document.createElement("pre");
-  pre.id = "figure-check";
-  pre.textContent = JSON.stringify({ found, smallest: Math.round(Math.min(...texts.map((t) => t.size)) / W * 8000) / 10 });
-  document.body.replaceChildren(pre);
+  return { found, smallest: Math.round(Math.min(...texts.map((t) => t.size)) / W * 8000) / 10 };
 }
 
-export async function checkFigure(svgPath, browserPath) {
+// Opens the SVG in the browser, runs one function in the page, and returns what it returned. null means no answer.
+export async function runInFigure(svgPath, browserPath, fn, arg = null) {
   const source = readFileSync(svgPath, "utf8").replace(/^\uFEFF?\s*<\?xml[^>]*\?>/, "").replace(/<!DOCTYPE[^>]*(\[[\s\S]*?\])?[^>]*>/i, "");
   const dir = mkdtempSync(path.join(tmpdir(), "svg-infographic-check-"));
   try {
@@ -137,17 +135,21 @@ export async function checkFigure(svgPath, browserPath) {
     const nonce = randomBytes(12).toString("hex");
     const policy = `default-src 'none'; style-src 'unsafe-inline'; font-src data:; img-src data:; script-src 'nonce-${nonce}'`;
     const vb = parseViewBox(source);
-    writeFileSync(page, `<!doctype html><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="${policy}"><style>*{margin:0}body{width:${vb?.w ?? 1200}px}svg{display:block}</style><body>${source}<script nonce="${nonce}">document.fonts.ready.then(${probe.toString()})</script>`);
+    writeFileSync(page, `<!doctype html><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="${policy}"><style>*{margin:0}body{width:${vb?.w ?? 1200}px}svg{display:block}</style><body>${source}<script nonce="${nonce}">document.fonts.ready.then(() => { const pre = document.createElement("pre"); pre.id = "figure-result"; pre.textContent = JSON.stringify((${fn.toString()})(${JSON.stringify(arg).replace(/</g, "\\u003c")})); document.body.replaceChildren(pre); })</script>`);
     const r = await dumpDom(browserPath, ["--headless=new", "--disable-gpu", "--no-first-run", "--no-default-browser-check", `--user-data-dir=${path.join(dir, "profile")}`, "--virtual-time-budget=8000", "--dump-dom", pathToFileURL(page).href], { timeoutMs: 10000 });
-    const m = r.stdout.match(/<pre id="figure-check">([\s\S]*?)<\/pre>/);
-    if (!m) return null;
-    const j = JSON.parse(m[1].replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&"));
-    const seen = new Set();
-    const items = j.found.filter((f) => { const id = f.code + f.what; return seen.has(id) ? false : seen.add(id); }).map((f) => ({ ...f, note: NOTE.has(f.code), say: SAY[f.code] }));
-    return { ...j, found: undefined, defects: items.filter((f) => !f.note), notes: items.filter((f) => f.note), blocked: items.some((f) => !f.note) };
+    const m = r.stdout.match(/<pre id="figure-result">([\s\S]*?)<\/pre>/);
+    return m ? JSON.parse(m[1].replace(/&nbsp;/g, "\u00a0").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&")) : null;
   } finally {
     await cleanupWithRetry(dir);
   }
+}
+
+export async function checkFigure(svgPath, browserPath) {
+  const j = await runInFigure(svgPath, browserPath, probe);
+  if (!j) return null;
+  const seen = new Set();
+  const items = j.found.filter((f) => { const id = f.code + f.what; return seen.has(id) ? false : seen.add(id); }).map((f) => ({ ...f, note: NOTE.has(f.code), say: SAY[f.code] }));
+  return { ...j, found: undefined, defects: items.filter((f) => !f.note), notes: items.filter((f) => f.note), blocked: items.some((f) => !f.note) };
 }
 
 export function printFindings(res) {

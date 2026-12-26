@@ -19,6 +19,10 @@ Granular, per-change entries begin at the first public release. Earlier developm
 
 ### Skills
 
+- `svg-infographic` `0.14.0` — turn a finished SVG into PowerPoint shapes that can still be edited, with
+  `scripts/to-pptx.mjs`. Colours in new figures are quieter: tint only what carries the point, without outlines and text
+  in the same hue. Existing maturity and runtime support are unchanged.
+
 - `svg-infographic` `0.13.0` — replace the scene-type workflow with a short one: decide the point, draw the SVG
   directly, measure the drawn result, hand it over. A one-line request is enough. `render.mjs --review` opens the figure
   in the browser and reports text that leaves its box, overlapping text, and arrows through labels. TypePacks, sketch,

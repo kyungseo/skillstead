@@ -3,8 +3,8 @@
 **English** · [한국어](./README.ko.md)
 
 Ask for a figure in one line and get an editable SVG with a checked 2× PNG: architecture diagrams, process and data
-flows, before/after comparisons, decision tables, roadmaps, and share-ready one-pagers. The package supports
-Claude Code and Codex.
+flows, before/after comparisons, decision tables, roadmaps, and share-ready one-pagers. A finished figure can also be
+turned into PowerPoint shapes that stay editable. The package supports Claude Code and Codex.
 
 The agent reads your material, decides what the figure should say, and draws the SVG directly. It then opens the figure
 in a browser and measures it. Text that leaves its box, overlapping text, and arrows that run through a label are
@@ -51,6 +51,21 @@ machine. Linux browser rendering remains documented but unverified.
 
 The measurement finds visible faults. It cannot tell whether the content is right, so read the figure before you
 publish it.
+
+### Edit a figure in PowerPoint
+
+Ask for it: “Use `svg-infographic` to turn this figure into editable PowerPoint shapes.” You get a `.pptx` with one slide
+per figure. Boxes, lines, and text boxes can be edited there, and the whole figure is one group you can copy into your deck.
+
+- Say how wide the figure will be on the slide. PowerPoint does not scale text when you resize a group.
+- Name a font installed on the computers that will open the file, such as Malgun Gothic. If it is missing there,
+  PowerPoint uses another font, and text width and line positions may change.
+- Gradients, patterns, images, clip paths, and text on a path cannot be converted. The script names them and stops
+  without writing a file. Hand-drawn wobble and some other filter effects are left out, with a note.
+- A light page color becomes the slide background and is not part of the group you copy.
+
+The script behind it is [`scripts/to-pptx.mjs`](./scripts/to-pptx.mjs). Like PNG export, it needs Node.js 18 or later and a
+Chromium browser. PowerPoint itself is not required.
 
 ### Place a finished figure in a template
 
@@ -171,7 +186,7 @@ The agent uses these without asking. Name anything you want different in the req
 | Item | Default | You can change |
 | --- | --- | --- |
 | Style | flat, light background | dark mode, brand look, or the hand-drawn **sketch preset** |
-| Color | white cards, blue for what matters, another color only for a part with a different role | brand colors |
+| Color | white cards, blue for the main part, usually one more color for what differs | brand colors |
 | Icons | line icons where they help readers find their place | none, or a specific icon |
 | Font | Pretendard -> Apple SD Gothic Neo -> Malgun Gothic / Noto Sans KR fallback | a specific font |
 | Size | 1200 to 1280 px wide, as tall as the content needs | 1600×900 slide, 1080×1350 social, or any size |
@@ -184,6 +199,7 @@ Files are saved where you ask, or beside the document being illustrated. Unrelat
 
 - `*.svg` — the editable source for docs and HTML
 - `*.png` — a 2× export for slides, thumbnails, and social posts
+- `*.pptx` — editable PowerPoint shapes, only when you ask
 
 ## Requirements and the no-Node path
 
@@ -256,6 +272,7 @@ project. The skill is a multi-file package, so copy the whole folder:
     ├── font-probe.mjs        # runtime font load/computed check
     ├── font-subset.py        # OFL-safe subsetter (build-only; pinned fontTools + brotli)
     ├── route-orthogonal.mjs  # connector routing (lib)
+    ├── to-pptx.mjs           # SVG → editable PowerPoint shapes
     ├── text-metrics.mjs      # text width estimates (lib)
     ├── treatment.mjs         # surface treatment resolver (lib)
     ├── residual-disposition.mjs  # residual floor decision (lib)
