@@ -11,7 +11,7 @@ automated checks read the topmost released heading to confirm it matches `metada
 `SKILL.md`. The full grammar is documented at
 [`docs/VERSIONING.md`](https://github.com/kyungseo/skillstead/blob/main/docs/VERSIONING.md).
 
-## [Unreleased]
+## [0.13.0] — 2026-12-26
 
 ### Changed
 
@@ -20,6 +20,9 @@ automated checks read the topmost released heading to confirm it matches `metada
   would change the conclusion, and chooses the layout itself instead of starting from a scene type.
 - The detailed rules for sketch drawings, TypePack and composite scenes, page frames, and machines without Node.js moved
   to `references/manual-route.md`. Those routes work as before.
+- When an existing figure is redrawn, its conditions, exceptions and numbers are checked one by one. The measured check
+  cannot see content that was left out.
+- The README files describe the new workflow. The agent no longer lists defaults and waits before drawing.
 
 ### Added
 

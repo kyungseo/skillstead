@@ -23,7 +23,7 @@ maintainer references.
 
 | Skill | Best for | Version | Runtime support | Maturity |
 | --- | --- | --- | --- | --- |
-| [`svg-infographic`](./skills/svg-infographic) | Turning architecture notes, process flows, comparisons, and technical concepts into editable SVG + verified 2× PNG | `0.12.1` | Supported: Claude Code + Codex | Stable |
+| [`svg-infographic`](./skills/svg-infographic) | Turning architecture notes, process flows, comparisons, and technical concepts into editable SVG + verified 2× PNG | `0.13.0` | Supported: Claude Code + Codex | Stable |
 | [`docs-claim-check`](./skills/docs-claim-check) | Checking whether public documentation claims are supported by supplied evidence | `0.11.0` | Claude Code | Stable |
 | [`github-release-guide`](./skills/github-release-guide) | Guiding a private repository's first public transition and every later version release, with approval before every change | `0.10.0` | Supported: Claude Code + Codex | Stable |
 | [`writing-quality-editor`](./skills/writing-quality-editor) | Composing and revising user-facing text, plus natural English↔Korean adaptation, without inventing or changing facts, intent, voice, or operational constraints | `0.19.0` | Supported: Claude Code + Codex | Stable |
@@ -72,8 +72,8 @@ not need to participate in that release path.
 
 ### svg-infographic
 
-Technical diagrams often begin as prose and end as hard-to-edit screenshots. `svg-infographic` computes a
-layout before drawing, authors structured SVG, checks the source, then exports a dimension-verified 2× PNG.
+Technical diagrams often begin as prose and end as hard-to-edit screenshots. `svg-infographic` turns a
+one-line request into editable SVG, measures the drawn result for visible defects, and exports a 2× PNG.
 
 Use it for architecture and cloud topology, process or approval flows, before/after migrations, roadmaps,
 layer models, qualitative matrices, and Korean/CJK-ready technical one-pagers.
@@ -82,7 +82,7 @@ layer models, qualitative matrices, and Korean/CJK-ready technical one-pagers.
 - Live gallery: [featured outputs and the verified TypePack catalog](https://kyungseo.github.io/skillstead/gallery/)
 - Examples: [legacy examples and the verified TypePack catalog](./examples/svg-infographic)
 - Name the skill: `Use svg-infographic to turn this migration plan into an editable technical infographic.`
-- Or ask naturally: `Turn this migration plan into an editable technical SVG and verified 2× PNG. Show the output path before creating files.`
+- Or ask naturally: `Turn this migration plan into an editable technical SVG and a 2× PNG.`
 
 ### docs-claim-check
 

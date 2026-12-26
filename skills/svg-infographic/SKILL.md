@@ -3,7 +3,7 @@ name: svg-infographic
 description: Draw technical and structured figures as editable SVG plus a crisp PNG. Use whenever the user asks for a figure, diagram, infographic or picture of how something works, even in one short line with no other detail ("draw this", "add a diagram to this doc"). Finds the point in the source material, shows the flow or relation that carries it, and checks the drawn result. Covers architecture and topology, process and data flows, feedback loops, before/after and side-by-side comparisons, responsibility boundaries, stage tables, layers, roadmaps, decision matrices and social one-pagers. First-class Korean/CJK text. Optional hand-drawn sketch preset. Not for photo or illustration work, data-accurate statistical charts, mascots or logos.
 license: LICENSE.txt
 metadata:
-  version: 0.12.1
+  version: 0.13.0
 ---
 
 # svg-infographic
@@ -136,7 +136,9 @@ answer these honestly. Fix the problems you find. If you change the SVG, render 
 3. Does your eye land first on the part that matters?
 4. Does anything look off: small text, a break in mid-phrase, a lonely word, uneven edges, a large empty box, an icon
    that suggests the wrong thing, wording nobody would say aloud?
-5. Check the claims, labels and numbers against the source. Same actor, same condition, same unit?
+5. Check the claims, labels and numbers against the source. Same actor, same condition, same unit? When you redraw an
+   existing figure, go through its conditions, exceptions and numbers one by one. Each belongs in the new figure, in the
+   text beside it, or in your note on what you left out. The measured check cannot see what is missing.
 
 ## 4. Hand over
 
