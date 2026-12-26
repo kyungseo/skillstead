@@ -30,7 +30,7 @@ Skillstead의 각 스킬은 폴더 하나로 설치하는 독립 패키지입니
 
 | 스킬 | 현재 고정 태그 | 지원 실행 환경 |
 | --- | --- | --- |
-| `svg-infographic` | `svg-infographic/v0.12.1` | Claude Code와 Codex |
+| `svg-infographic` | `svg-infographic/v0.14.0` | Claude Code와 Codex |
 | `docs-claim-check` | `docs-claim-check/v0.11.0` | Claude Code |
 | `github-release-guide` | `github-release-guide/v0.10.0` | Claude Code와 Codex |
 | `writing-quality-editor` | `writing-quality-editor/v0.19.0` | Claude Code와 Codex |
@@ -46,14 +46,14 @@ Skillstead의 각 스킬은 폴더 하나로 설치하는 독립 패키지입니
 
 ## `svg-infographic`
 
-- 현재 릴리스: `svg-infographic/v0.12.1`
+- 현재 릴리스: `svg-infographic/v0.14.0`
 - 지원 실행 환경: Claude Code와 Codex
 - 패키지 안내: [`skills/svg-infographic/README.ko.md`](../skills/svg-infographic/README.ko.md)
 
 Claude Code나 Codex에 다음 한 줄을 붙여 넣으세요.
 
 ```text
-다음 고정 GitHub 폴더의 Skillstead 스킬을 전역으로 설치해 줘: https://github.com/kyungseo/skillstead/tree/svg-infographic/v0.12.1/skills/svg-infographic
+다음 고정 GitHub 폴더의 Skillstead 스킬을 전역으로 설치해 줘: https://github.com/kyungseo/skillstead/tree/svg-infographic/v0.14.0/skills/svg-infographic
 ```
 
 `svg-infographic`을 복사하거나 실행 환경이 발견하는 데는 Node.js가 필요하지 않습니다. Node.js 18 이상은
